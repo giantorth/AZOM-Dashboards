@@ -1,0 +1,147 @@
+# Driven by the share Worker (repository_dispatch); workflow_dispatch is the manual
+# override. One run at a time: publishes and takedowns rewrite index.json.
+#
+#   share-validate  {sid}  validate + duplicate-screen a queued submission, report the verdict
+#   share-publish   {sid}  maintainer approved: release assets, metadata, index, report done
+#   share-takedown  {id}   withdraw a dashboard: index, release deleted, report done
+#
+# Repo settings: variable SHARE_WORKER_URL (the workers.dev URL — the zone's bot
+# protection would challenge a runner), secret SHARE_ACTIONS_TOKEN (the Worker's
+# ACTIONS_TOKEN). Payload values reach the scripts only through env and are
+# pattern-checked before use.
+name: share
+
+on:
+  repository_dispatch:
+    types: [share-validate, share-publish, share-takedown]
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [share-validate, share-publish, share-takedown]
+      sid:
+        description: submission id (validate / publish)
+        required: false
+      id:
+        description: dashboard id (takedown)
+        required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: catalog
+  cancel-in-progress: false
+
+env:
+  ACTION: ${{ github.event.action || inputs.action }}
+  SID: ${{ github.event.client_payload.sid || inputs.sid }}
+  DASH_ID: ${{ github.event.client_payload.id || inputs.id }}
+  WORKER: ${{ vars.SHARE_WORKER_URL }}
+  TOKEN: ${{ secrets.SHARE_ACTIONS_TOKEN }}
+  PLUGIN_REF: ${{ vars.PLUGIN_DATA_REF || 'main' }}
+  GH_TOKEN: ${{ github.token }}
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Check inputs
+        run: |
+          set -euo pipefail
+          case "$ACTION" in
+            share-validate|share-publish) [[ "$SID" =~ ^[a-z0-9]{16}$ ]] || { echo "bad sid"; exit 1; } ;;
+            share-takedown) [[ "$DASH_ID" =~ ^[a-z0-9]{6,32}$ ]] || { echo "bad id"; exit 1; } ;;
+            *) echo "unknown action"; exit 1 ;;
+          esac
+          [[ -n "$WORKER" && -n "$TOKEN" ]] || { echo "SHARE_WORKER_URL / SHARE_ACTIONS_TOKEN not set"; exit 1; }
+
+      - name: Fetch plugin data
+        run: python3 validator/catalog.py fetch-data --ref "$PLUGIN_REF" --out "$RUNNER_TEMP/data"
+
+      - name: Fetch submission
+        if: env.ACTION != 'share-takedown'
+        run: |
+          set -euo pipefail
+          hdr=(-H "X-Actions-Token: $TOKEN")
+          curl -fsS "${hdr[@]}" "$WORKER/actions/submission/$SID" -o "$RUNNER_TEMP/submission.json"
+          curl -fsS "${hdr[@]}" "$WORKER/actions/bundle/$SID" -o "$RUNNER_TEMP/bundle.azomdash"
+          curl -fsS "${hdr[@]}" "$WORKER/actions/pending" -o "$RUNNER_TEMP/pending.json"
+
+      - name: Validate
+        if: env.ACTION != 'share-takedown'
+        run: |
+          set -euo pipefail
+          update_of=$(jq -r 'if .update then .id else "" end' "$RUNNER_TEMP/submission.json")
+          args=()
+          [[ -n "$update_of" ]] && args=(--update-of "$update_of")
+          # Other queued submissions, minus this one.
+          jq --arg sid "$SID" '[.[] | select(.sid != $sid)]' "$RUNNER_TEMP/pending.json" > "$RUNNER_TEMP/others.json"
+          python3 validator/catalog.py check "$RUNNER_TEMP/bundle.azomdash" --data "$RUNNER_TEMP/data" \
+            --pending "$RUNNER_TEMP/others.json" "${args[@]}" > "$RUNNER_TEMP/verdict.json"
+          # The first preview rides along for the review ping (empty when there is none).
+          unzip -p "$RUNNER_TEMP/bundle.azomdash" dashboard/1.png > "$RUNNER_TEMP/preview.png" 2>/dev/null || : > "$RUNNER_TEMP/preview.png"
+          cat "$RUNNER_TEMP/verdict.json"
+
+      - name: Report verdict
+        if: env.ACTION == 'share-validate'
+        run: |
+          set -euo pipefail
+          curl -fsS -X POST -H "X-Actions-Token: $TOKEN" \
+            -F "verdict=<$RUNNER_TEMP/verdict.json;type=application/json" \
+            -F "preview=@$RUNNER_TEMP/preview.png;type=image/png" \
+            "$WORKER/actions/verdict/$SID"
+
+      - name: Publish
+        if: env.ACTION == 'share-publish'
+        run: |
+          set -euo pipefail
+          [[ "$(jq -r '.ok' "$RUNNER_TEMP/verdict.json")" == "true" ]] || { echo "submission no longer validates"; exit 1; }
+          id=$(jq -r '.id' "$RUNNER_TEMP/submission.json")
+          owner=$(jq -r '.ownerKeyHash // ""' "$RUNNER_TEMP/submission.json")
+          [[ "$id" =~ ^[a-z0-9]{6,32}$ ]] || { echo "bad id from the Worker"; exit 1; }
+          args=(--id "$id")
+          [[ -n "$owner" ]] && args+=(--owner-hash "$owner")
+          python3 validator/catalog.py publish "$RUNNER_TEMP/bundle.azomdash" --data "$RUNNER_TEMP/data" \
+            "${args[@]}" --out "$RUNNER_TEMP/assets" > "$RUNNER_TEMP/published.json"
+          cat "$RUNNER_TEMP/published.json"
+          tag="d-$id"
+          name=$(jq -r '.name' "$RUNNER_TEMP/published.json")
+          version=$(jq -r '.version' "$RUNNER_TEMP/published.json")
+          # Assets first, on a commit already on main; the index that points at them second.
+          if gh release view "$tag" >/dev/null 2>&1; then
+            gh release upload "$tag" "$RUNNER_TEMP"/assets/*
+          else
+            gh release create "$tag" "$RUNNER_TEMP"/assets/* --target "$GITHUB_SHA" \
+              --title "$name" --notes "Shared AZOM dashboard. Install it from the plugin's Browse window."
+          fi
+          git config user.name "azom-dashboards[bot]"
+          git config user.email "azom-dashboards[bot]@users.noreply.github.com"
+          git add dashboards index.json
+          git diff --cached --quiet || git commit -m "Publish $name v$version"
+          git push
+          jq -n --arg id "$id" --argjson version "$version" '{state:"published",id:$id,version:$version}' > "$RUNNER_TEMP/done.json"
+          curl -fsS -X POST -H "X-Actions-Token: $TOKEN" -H "Content-Type: application/json" \
+            --data-binary "@$RUNNER_TEMP/done.json" "$WORKER/actions/done/$SID"
+
+      - name: Take down
+        if: env.ACTION == 'share-takedown'
+        run: |
+          set -euo pipefail
+          python3 validator/catalog.py takedown "$DASH_ID"
+          git config user.name "azom-dashboards[bot]"
+          git config user.email "azom-dashboards[bot]@users.noreply.github.com"
+          git add dashboards index.json
+          git diff --cached --quiet || git commit -m "Withdraw $DASH_ID"
+          git push
+          gh release delete "d-$DASH_ID" --yes --cleanup-tag || true
+          curl -fsS -X POST -H "X-Actions-Token: $TOKEN" "$WORKER/actions/withdrawn/$DASH_ID"
+
+      - name: Report failure
+        if: failure() && env.SID != ''
+        run: |
+          jq -n --arg run "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" '{state:"failed",run:$run}' |
+            curl -sS -X POST -H "X-Actions-Token: $TOKEN" -H "Content-Type: application/json" --data-binary @- \
+            "$WORKER/actions/done/$SID" || true
