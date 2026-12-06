@@ -83,7 +83,8 @@ jobs:
             --pending "$RUNNER_TEMP/others.json" "${args[@]}" > "$RUNNER_TEMP/verdict.json"
           # The first preview rides along for the review ping (empty when there is none).
           unzip -p "$RUNNER_TEMP/bundle.azomdash" dashboard/1.png > "$RUNNER_TEMP/preview.png" 2>/dev/null || : > "$RUNNER_TEMP/preview.png"
-          cat "$RUNNER_TEMP/verdict.json"
+          # Logs of a public repo are public: only the outcome, never a refused submission's details.
+          jq -c '{ok, errors: [.errors[].code], duplicate: .duplicate.kind}' "$RUNNER_TEMP/verdict.json"
 
       - name: Report verdict
         if: env.ACTION == 'share-validate'
@@ -106,7 +107,6 @@ jobs:
           [[ -n "$owner" ]] && args+=(--owner-hash "$owner")
           python3 validator/catalog.py publish "$RUNNER_TEMP/bundle.azomdash" --data "$RUNNER_TEMP/data" \
             "${args[@]}" --out "$RUNNER_TEMP/assets" > "$RUNNER_TEMP/published.json"
-          cat "$RUNNER_TEMP/published.json"
           tag="d-$id"
           name=$(jq -r '.name' "$RUNNER_TEMP/published.json")
           version=$(jq -r '.version' "$RUNNER_TEMP/published.json")
