@@ -1,0 +1,120 @@
+{
+  "id": "0ksd537129",
+  "ownerKeyHash": "06027ad18421315149e18e90472bcd6999412caabafa3bdfc4e35ffbd4a9e873",
+  "status": "published",
+  "created": "2026-12-06T01:12:26Z",
+  "updated": "2026-12-06T01:12:26Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2026-12-06T01:12:26Z",
+      "sha256": "b0c0e07cb4d5d9ff10cedcccbd8d309bb03a5e24defde13b9917af1455a13b55",
+      "size": 75549,
+      "fingerprint": "a3290888d211b6ea2e14001df41f50391f4c678843efbb7d81ea7717ae1afe20",
+      "screen": {
+        "images": [
+          "bea54b26e0449df395b9fb9bb3c3e77c"
+        ],
+        "minhash": [
+          "577e405280443c2d",
+          "21c088fd3d49cc60",
+          "78cb86cc9f9eaaa5",
+          "4e1d45b28f715a82",
+          "52bf8ace42b2282b",
+          "ab251dfd8a36b3db",
+          "60ea30de5cebf6be",
+          "1ef5e31b879b444d",
+          "40e4c26c0c4f4b90",
+          "12efbe49f1db77ca",
+          "5e45df2b54586b62",
+          "eab1e37feae52d01",
+          "1253f87565cb4149",
+          "043879cc622dd76e",
+          "1f00a40d582a8caa",
+          "2eccca7fc8c278e6",
+          "5457c508bdd2a31e",
+          "b65043cd1cf2ef6a",
+          "25e7297c275bdcec",
+          "319dd4ec8db01390",
+          "06637d4efd7c8f5a",
+          "355c3926158af2ab",
+          "23f76feb33e2207f",
+          "147cb6397e77c88e",
+          "51691894ae9f1ee7",
+          "035b1454f335947c",
+          "979e21cca70a5912",
+          "883f8d9fa666a8b0",
+          "47a5eedd0866e158",
+          "0e301148e0ffa133",
+          "03eac1c0fce4cad3",
+          "0b21305a4b187e8c",
+          "9d918f9bdd066f66",
+          "274a9f5e8d9cea9d",
+          "019890b9cd1eac2b",
+          "53c02a44427b8d81",
+          "00fd48e002ccafb9",
+          "127866389cedbb03",
+          "39d0c0ba27aa58d0",
+          "03041e3b0a7f33e7",
+          "902dc0aa561fa91c",
+          "14c61015dbe2bbb8",
+          "afde04d6d444154f",
+          "38eca7e09d600833",
+          "380870d210aa04ec",
+          "466324e4778ded77",
+          "3aa225a821b56f99",
+          "4782637d537c9a55",
+          "74d2b43e18a420e0",
+          "ab67928afc33f550",
+          "0f448a136bd8fcd6",
+          "31b28a9cf79fcb26",
+          "4cb52b95d2affbb9",
+          "0783c0ec9134dd70",
+          "12643345f9ed8bf6",
+          "0d991161256454a4",
+          "06f5ea9b2c2deca9",
+          "4c0fad109813967e",
+          "7db56a4c1e87d14b",
+          "47c2f165cbb1be9e",
+          "76a3845c56804d73",
+          "25039b5a3dc9ca06",
+          "3d32cf9d408b2186",
+          "18fe223f3df9d44d"
+        ]
+      },
+      "manifest": {
+        "name": "AZOM",
+        "author": "GiantOrth",
+        "description": "Demo AZOM dashboard",
+        "tags": [
+          "azom"
+        ],
+        "license": "CC-BY-4.0",
+        "mappings": {}
+      },
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display",
+          "W20 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W20 Display",
+          "W18 Display"
+        ]
+      },
+      "nodes": 3,
+      "channels": 0,
+      "requires": [],
+      "assets": {
+        "bundle": "0ksd537129-v1.azomdash",
+        "previews": [
+          "0ksd537129-v1-1.png"
+        ]
+      }
+    }
+  ]
+}

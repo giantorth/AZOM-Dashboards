@@ -1,5 +1,44 @@
 {
   "format": 1,
-  "generated": "2026-12-06T00:48:09Z",
-  "dashboards": []
+  "generated": "2026-12-06T01:12:26Z",
+  "dashboards": [
+    {
+      "id": "0ksd537129",
+      "name": "AZOM",
+      "author": "GiantOrth",
+      "description": "Demo AZOM dashboard",
+      "tags": [
+        "azom"
+      ],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-06T01:12:26Z",
+      "updated": "2026-12-06T01:12:26Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display",
+          "W20 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W20 Display",
+          "W18 Display"
+        ]
+      },
+      "nodes": 3,
+      "channels": 0,
+      "mappings": {},
+      "requires": [],
+      "size": 75549,
+      "sha256": "b0c0e07cb4d5d9ff10cedcccbd8d309bb03a5e24defde13b9917af1455a13b55",
+      "fingerprint": "a3290888d211b6ea2e14001df41f50391f4c678843efbb7d81ea7717ae1afe20",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-0ksd537129/0ksd537129-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-0ksd537129/0ksd537129-v1-1.png"
+      ]
+    }
+  ]
 }
