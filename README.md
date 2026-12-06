@@ -37,8 +37,9 @@ differently shaped, so size alone is not enough.
 
 ## Licensing
 
-Each dashboard carries the license its author chose (a Creative Commons license, shown in
-the plugin and in `index.json`). The validator and workflows are GPL-3.0, like AZOM.
+Every dashboard here is shared under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/):
+anyone may use and modify it with credit to its author. Authors agree to that when they
+share. The validator and workflows are GPL-3.0, like AZOM.
 
 ## Development
 

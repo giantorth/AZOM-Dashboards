@@ -279,6 +279,13 @@ class CatalogFlow(unittest.TestCase):
         self.assertEqual(bad["errors"][0]["code"], "ImageMissing")
         self.assertIn(IMAGE_HEX, bad["errors"][0]["text"])
 
+    def test_catalog_license(self):
+        nc = bundle_bytes(manifest=azomdash.Manifest(name="Test", license="CC-BY-NC-4.0"))
+        self.assertTrue(read(nc).ok)
+        v = self.check(nc)
+        self.assertFalse(v["ok"])
+        self.assertEqual([e["code"] for e in v["errors"]], ["BadLicense"])
+
     def test_review_images(self):
         previews = [png(780, 248), png(780, 248, seed=1)]
         out = self.root / "review"

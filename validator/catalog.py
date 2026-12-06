@@ -40,6 +40,9 @@ NEAR_IMAGES = 0.60           # Jaccard of the image-hash sets ...
 NEAR_IMAGES_MIN_SHARED = 2   # ... over at least this many shared images
 NEAR_FACTORY_STRUCTURE = 0.90
 
+# What the plugin's export dialog has the author agree to; every catalog dashboard carries it.
+LICENSE = "CC-BY-4.0"
+
 # Ids and owner hashes arrive in workflow payloads and become file names: never trusted.
 DASH_ID_RE = re.compile(r"^[a-z0-9]{6,32}$")
 OWNER_HASH_RE = re.compile(r"^[0-9a-f]{64}$")
@@ -147,6 +150,9 @@ def check(bundle_bytes: bytes, catalog: Path, data: Path, pending: list[dict], u
         return verdict
 
     m = b.manifest
+    if m.license != LICENSE:
+        p = azomdash.Problem("BadLicense", (m.license,))
+        verdict["errors"].append({**p.to_json(), "text": problem_text(p)})
     shot = azomdash.screen(b)
     verdict.update({
         "name": m.name, "author": m.author, "description": m.description, "tags": m.tags,
@@ -194,7 +200,7 @@ def check(bundle_bytes: bytes, catalog: Path, data: Path, pending: list[dict], u
                 break
 
     verdict["duplicate"] = duplicate
-    verdict["ok"] = not errors and duplicate is None
+    verdict["ok"] = not verdict["errors"] and duplicate is None
     if verdict["ok"] and images_out is not None:
         write_review_images(b, images_out)
     return verdict
