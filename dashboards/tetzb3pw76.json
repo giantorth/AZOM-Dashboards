@@ -1,0 +1,115 @@
+{
+  "id": "tetzb3pw76",
+  "ownerKeyHash": "8d957c76b06a1076d729a6d8071626e6d7c7bab2611042550d6e2d21df2b90ef",
+  "status": "published",
+  "created": "2026-12-06T03:22:52Z",
+  "updated": "2026-12-06T03:22:52Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2026-12-06T03:22:52Z",
+      "sha256": "a57a0b137050c7debba9dfcc7cfe1662803da19613f38bc118d7f157dab79788",
+      "size": 43344,
+      "fingerprint": "92d1e032474afc50d0f3a498943a7551a9196a9eb1b45f49710d2f6fd5c93d96",
+      "screen": {
+        "images": [],
+        "minhash": [
+          "080a3689eb3d4c7a",
+          "032a34a6f5623063",
+          "01477a6e2cef0f6a",
+          "020de66f1f17c5cd",
+          "02e48089f03e4e02",
+          "1cd4461323bce0a2",
+          "21ecbb1dfd53146a",
+          "0e5c5b8be785abf9",
+          "40e4c26c0c4f4b90",
+          "0064a481da7c808e",
+          "1cd536c26dec2a84",
+          "3536c1f4681d5983",
+          "2357d7eb2620cae6",
+          "3398900e86e0e9a9",
+          "03ebea9ccb2cc243",
+          "2b815a2e9dc1906e",
+          "0e93cbb6681da57a",
+          "0710f1f1e2f3a632",
+          "05ccd60b13e5c32a",
+          "20c49ad1b8d0202d",
+          "06637d4efd7c8f5a",
+          "355c3926158af2ab",
+          "0984df2dac3423f7",
+          "3b1e549d1022a337",
+          "0902f563c5297fb9",
+          "035b1454f335947c",
+          "07ef0740cbe0ea89",
+          "0f7d5d1bd6b30d21",
+          "170593e5254f5a24",
+          "0e301148e0ffa133",
+          "169ff3bbf500396e",
+          "0b21305a4b187e8c",
+          "080b756c6997786d",
+          "00e4d27781257252",
+          "019890b9cd1eac2b",
+          "066d657cb93edab7",
+          "00fd48e002ccafb9",
+          "08650a904e045521",
+          "4d4d8236e338d546",
+          "03041e3b0a7f33e7",
+          "0849ee35cb2d1b03",
+          "154067149df6de92",
+          "1425f123accb7283",
+          "2a9b564dea8d92c1",
+          "1873693aa8de5f3e",
+          "2f22e7dd5c7cca98",
+          "361af0de810a0a3e",
+          "1489b242ea240fce",
+          "297a99ac72e841b1",
+          "03309c8a0367ba8e",
+          "0ec90e4048728c88",
+          "1a4c5ec0ffd6bb77",
+          "236a5a8088a1ba34",
+          "0783c0ec9134dd70",
+          "122e954332b542e2",
+          "082f89c7024ca72d",
+          "06f5ea9b2c2deca9",
+          "19560bc33f739159",
+          "7157072235fde25a",
+          "0e0c4d6b20f156ea",
+          "07c9bdfaf8d94ea0",
+          "151720f4e9a8fe33",
+          "16f6b45d38e4f0f6",
+          "0ae9f88119f70ed1"
+        ]
+      },
+      "manifest": {
+        "name": "MOZA Racing",
+        "author": "Mauricio Moraes",
+        "description": "Simple Racing dash for the KS PRO",
+        "tags": [],
+        "license": "CC-BY-4.0",
+        "mappings": {}
+      },
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W18 Display"
+        ],
+        "fits": [
+          "W18 Display",
+          "W17 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 13,
+      "channels": 8,
+      "requires": [],
+      "assets": {
+        "bundle": "tetzb3pw76-v1.azomdash",
+        "previews": [
+          "tetzb3pw76-v1-1.png"
+        ]
+      }
+    }
+  ]
+}

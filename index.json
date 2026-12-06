@@ -1,7 +1,42 @@
 {
   "format": 1,
-  "generated": "2026-12-06T01:12:26Z",
+  "generated": "2026-12-06T03:22:52Z",
   "dashboards": [
+    {
+      "id": "tetzb3pw76",
+      "name": "MOZA Racing",
+      "author": "Mauricio Moraes",
+      "description": "Simple Racing dash for the KS PRO",
+      "tags": [],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-06T03:22:52Z",
+      "updated": "2026-12-06T03:22:52Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W18 Display"
+        ],
+        "fits": [
+          "W18 Display",
+          "W17 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 13,
+      "channels": 8,
+      "mappings": {},
+      "requires": [],
+      "size": 43344,
+      "sha256": "a57a0b137050c7debba9dfcc7cfe1662803da19613f38bc118d7f157dab79788",
+      "fingerprint": "92d1e032474afc50d0f3a498943a7551a9196a9eb1b45f49710d2f6fd5c93d96",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-tetzb3pw76/tetzb3pw76-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-tetzb3pw76/tetzb3pw76-v1-1.png"
+      ]
+    },
     {
       "id": "0ksd537129",
       "name": "AZOM",
