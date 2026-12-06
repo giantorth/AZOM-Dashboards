@@ -2,8 +2,9 @@
 """Catalog operations the share workflow runs.
 
     catalog.py fetch-data --ref main --out DIR       Telemetry.json + DjsonDisplayMap.json from the plugin repo
-    catalog.py check BUNDLE --data DIR [--pending FILE] [--update-of ID]
-                                                     validate + duplicate screen; verdict JSON on stdout
+    catalog.py check BUNDLE --data DIR [--pending FILE] [--update-of ID] [--images DIR]
+                                                     validate + duplicate screen; verdict JSON on stdout;
+                                                     a passing bundle's images (previews + resources) to DIR
     catalog.py publish BUNDLE --data DIR --id ID [--owner-hash H] --out DIR
                                                      next version: release assets in DIR, metadata + index updated
     catalog.py takedown ID                           withdraw: metadata + index updated
@@ -127,7 +128,8 @@ def cmd_fetch_data(args) -> int:
     return 0
 
 
-def check(bundle_bytes: bytes, catalog: Path, data: Path, pending: list[dict], update_of: str | None) -> dict:
+def check(bundle_bytes: bytes, catalog: Path, data: Path, pending: list[dict], update_of: str | None,
+          images_out: Path | None = None) -> dict:
     channels, displays = load_data(data)
     result = azomdash.read(bundle_bytes, channels, displays)
     errors = [p for p in result.problems if p.is_error]
@@ -193,12 +195,25 @@ def check(bundle_bytes: bytes, catalog: Path, data: Path, pending: list[dict], u
 
     verdict["duplicate"] = duplicate
     verdict["ok"] = not errors and duplicate is None
+    if verdict["ok"] and images_out is not None:
+        write_review_images(b, images_out)
     return verdict
+
+
+def write_review_images(b: azomdash.Bundle, out: Path) -> None:
+    """Every image the bundle carries, for the maintainer to look at: `<n>.png` previews and
+    `<md5>.<ext>` resources. A bundle that validates holds no other files."""
+    out.mkdir(parents=True, exist_ok=True)
+    for i, png in enumerate(b.previews, 1):
+        (out / f"{i}.png").write_bytes(png)
+    for hx, ext, data in b.images:
+        (out / f"{hx}.{ext}").write_bytes(data)
 
 
 def cmd_check(args) -> int:
     pending = json.loads(Path(args.pending).read_text(encoding="utf-8")) if args.pending else []
-    verdict = check(Path(args.bundle).read_bytes(), Path(args.catalog), Path(args.data), pending, args.update_of)
+    verdict = check(Path(args.bundle).read_bytes(), Path(args.catalog), Path(args.data), pending, args.update_of,
+                    Path(args.images) if args.images else None)
     print(json.dumps(verdict, indent=2, ensure_ascii=False))
     return 0
 
@@ -363,6 +378,7 @@ def main(argv=None) -> int:
     p.add_argument("--data", required=True)
     p.add_argument("--pending")
     p.add_argument("--update-of")
+    p.add_argument("--images", help="write a passing bundle's images here, for review")
     p.set_defaults(fn=cmd_check)
 
     p = sub.add_parser("publish")

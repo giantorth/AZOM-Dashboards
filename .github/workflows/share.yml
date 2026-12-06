@@ -77,12 +77,12 @@ jobs:
           update_of=$(jq -r 'if .update then .id else "" end' "$RUNNER_TEMP/submission.json")
           args=()
           [[ -n "$update_of" ]] && args=(--update-of "$update_of")
+          # A passing bundle's every image, for the review page.
+          [[ "$ACTION" == share-validate ]] && args+=(--images "$RUNNER_TEMP/review")
           # Other queued submissions, minus this one.
           jq --arg sid "$SID" '[.[] | select(.sid != $sid)]' "$RUNNER_TEMP/pending.json" > "$RUNNER_TEMP/others.json"
           python3 validator/catalog.py check "$RUNNER_TEMP/bundle.azomdash" --data "$RUNNER_TEMP/data" \
             --pending "$RUNNER_TEMP/others.json" "${args[@]}" > "$RUNNER_TEMP/verdict.json"
-          # The first preview rides along for the review ping (empty when there is none).
-          unzip -p "$RUNNER_TEMP/bundle.azomdash" dashboard/1.png > "$RUNNER_TEMP/preview.png" 2>/dev/null || : > "$RUNNER_TEMP/preview.png"
           # Logs of a public repo are public: only the outcome, never a refused submission's details.
           jq -c '{ok, errors: [.errors[].code], duplicate: .duplicate.kind}' "$RUNNER_TEMP/verdict.json"
 
@@ -90,9 +90,14 @@ jobs:
         if: env.ACTION == 'share-validate'
         run: |
           set -euo pipefail
-          curl -fsS -X POST -H "X-Actions-Token: $TOKEN" \
-            -F "verdict=<$RUNNER_TEMP/verdict.json;type=application/json" \
-            -F "preview=@$RUNNER_TEMP/preview.png;type=image/png" \
+          shopt -s nullglob
+          hdr=(-H "X-Actions-Token: $TOKEN")
+          # Images before the verdict: the review ping links to a page that shows them all.
+          for f in "$RUNNER_TEMP"/review/*; do
+            curl -fsS -o /dev/null -X POST "${hdr[@]}" -H "Content-Type: application/octet-stream" \
+              --data-binary "@$f" "$WORKER/actions/image/$SID/$(basename "$f")"
+          done
+          curl -fsS -X POST "${hdr[@]}" -F "verdict=<$RUNNER_TEMP/verdict.json;type=application/json" \
             "$WORKER/actions/verdict/$SID"
 
       - name: Publish

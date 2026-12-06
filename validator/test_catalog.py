@@ -279,6 +279,18 @@ class CatalogFlow(unittest.TestCase):
         self.assertEqual(bad["errors"][0]["code"], "ImageMissing")
         self.assertIn(IMAGE_HEX, bad["errors"][0]["text"])
 
+    def test_review_images(self):
+        previews = [png(780, 248), png(780, 248, seed=1)]
+        out = self.root / "review"
+        v = catalog.check(bundle_bytes(previews=previews), self.cat, self.data, [], None, out)
+        self.assertTrue(v["ok"], v)
+        self.assertEqual(sorted(p.name for p in out.iterdir()), sorted(["1.png", "2.png", f"{IMAGE_HEX}.png"]))
+        self.assertEqual((out / "2.png").read_bytes(), previews[1])
+        self.assertEqual((out / f"{IMAGE_HEX}.png").read_bytes(), IMAGE)
+        refused = self.root / "refused"
+        self.assertFalse(catalog.check(bundle_bytes(images=[]), self.cat, self.data, [], None, refused)["ok"])
+        self.assertFalse(refused.exists())
+
     def test_publish_then_index(self):
         info = self.publish(bundle_bytes())
         self.assertEqual((info["version"], info["tag"]), (1, "d-abc123defg"))
