@@ -1,5 +1,47 @@
 {
   "format": 1,
-  "generated": "2026-12-06T00:23:40Z",
-  "dashboards": []
+  "generated": "2026-12-06T00:47:31Z",
+  "dashboards": [
+    {
+      "id": "8wabd9gay4",
+      "name": "Selftest GT3",
+      "author": "tester",
+      "description": "first line\nsecond line",
+      "tags": [
+        "gt3"
+      ],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-06T00:47:31Z",
+      "updated": "2026-12-06T00:47:31Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 4,
+      "channels": 1,
+      "mappings": {
+        "v1/gameData/Rpm": "[DataCorePlugin.GameData.Rpms] * 1"
+      },
+      "requires": [
+        "DataCorePlugin"
+      ],
+      "size": 2920,
+      "sha256": "3495f59d5fb44e45ecc085eed7c9d2912411d5c477f043f6df7243ef0d0d0b25",
+      "fingerprint": "8e4268052ae783e532fe1006b1e380cb43ecdb00f1a6244eee1035258d7ed4ae",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-8wabd9gay4/8wabd9gay4-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-8wabd9gay4/8wabd9gay4-v1-1.png"
+      ]
+    }
+  ]
 }

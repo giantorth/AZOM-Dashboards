@@ -1,0 +1,123 @@
+{
+  "id": "8wabd9gay4",
+  "ownerKeyHash": "a91850ce953570290714256d1c071da18ed8e9ae922a3c39df866b725e7b17df",
+  "status": "published",
+  "created": "2026-12-06T00:47:31Z",
+  "updated": "2026-12-06T00:47:31Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2026-12-06T00:47:31Z",
+      "sha256": "3495f59d5fb44e45ecc085eed7c9d2912411d5c477f043f6df7243ef0d0d0b25",
+      "size": 2920,
+      "fingerprint": "8e4268052ae783e532fe1006b1e380cb43ecdb00f1a6244eee1035258d7ed4ae",
+      "screen": {
+        "images": [
+          "0cf8f6dac22fc5d2e19ba0c0efaa0b3c"
+        ],
+        "minhash": [
+          "0c11f9d737a1fa83",
+          "1f969efd2d1e9ac5",
+          "19fb9b20246d92f7",
+          "4e02aac93a788051",
+          "16568ea88d4cfdc9",
+          "00af99c6a1e5db82",
+          "1e0e17fd9fc8f03e",
+          "4d2b23b64e8ca8f8",
+          "400282632488c2e7",
+          "004df8abbcc1776a",
+          "50f05eccf7407a52",
+          "1b6bf840e91514eb",
+          "5c09dd99bf296832",
+          "140ac62b41b4b727",
+          "0e5485d2b7d15e29",
+          "55b1f735902c7345",
+          "36fe24a1ef1a5f45",
+          "1760f959d8bf4c8e",
+          "7d852ffefa39d7db",
+          "0f478287bb662f84",
+          "119bf0bd57c04f0d",
+          "50497eca72d47680",
+          "23a8f0525de77ea8",
+          "244dd04ec99e51c5",
+          "9669ca253033e9bb",
+          "44fba6a53b8ed5b1",
+          "24a5c98f342ed156",
+          "6c4cb7e65beffd81",
+          "0eb7600df2f41f69",
+          "6b5e0011f63fec8b",
+          "0f94427a1a9f27db",
+          "1414bb55a2448aa3",
+          "30ec95c0bb8a382a",
+          "13a4b423fab1a0de",
+          "329a10f86cbcf809",
+          "00b1f01ac10986a7",
+          "52964a4aa34ebf48",
+          "7d451fd2d05ac89c",
+          "015df384623ad250",
+          "01886769fe673158",
+          "0ec0553935b5f51d",
+          "17320c76038798a7",
+          "25a41a5ba244f643",
+          "8266a3d1274eb4dc",
+          "75670bcfeaded0e3",
+          "0325d9374039ada6",
+          "00312551eab529eb",
+          "4d922b5d8289f8ed",
+          "2543d214ae4abc93",
+          "2a73fd5b83678d69",
+          "14b117457e3a5d55",
+          "16ff501b645415b3",
+          "2fb4a9e3c625b26a",
+          "328c48a01c001a8c",
+          "0743233ac3fc4f57",
+          "5a76ff3eb9cf8cac",
+          "9104ccc0888bb7dc",
+          "0219b326e2837425",
+          "212d5ff6013e34f2",
+          "0c5114c14be6fcb9",
+          "21f79978f59a6995",
+          "34f0288c8eca6486",
+          "2e4ceb6e961edd73",
+          "130fe750db543077"
+        ]
+      },
+      "manifest": {
+        "name": "Selftest GT3",
+        "author": "tester",
+        "description": "first line\nsecond line",
+        "tags": [
+          "gt3"
+        ],
+        "license": "CC-BY-4.0",
+        "mappings": {
+          "v1/gameData/Rpm": "[DataCorePlugin.GameData.Rpms] * 1"
+        }
+      },
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 4,
+      "channels": 1,
+      "requires": [
+        "DataCorePlugin"
+      ],
+      "assets": {
+        "bundle": "8wabd9gay4-v1.azomdash",
+        "previews": [
+          "8wabd9gay4-v1-1.png"
+        ]
+      }
+    }
+  ]
+}
