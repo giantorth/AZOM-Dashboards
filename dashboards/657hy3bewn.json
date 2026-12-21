@@ -1,0 +1,139 @@
+{
+  "id": "657hy3bewn",
+  "ownerKeyHash": "0eaae3986e36b88b8223302722de2553f4159bcb798ccfc72c31e04649ca5dd0",
+  "status": "published",
+  "created": "2026-12-21T19:00:40Z",
+  "updated": "2026-12-21T19:00:40Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2026-12-21T19:00:40Z",
+      "sha256": "8a0fa16bdd2de67e3f0866cf99baeb75811fa094f31da9f91646635b2a141125",
+      "size": 31307,
+      "fingerprint": "bdd758d6da5047d653d917b8489a238ba9a969f06bc313a554e0baf8aa1679a5",
+      "screen": {
+        "images": [],
+        "minhash": [
+          "01c20ef19df87bdc",
+          "06fb42709604e31e",
+          "0039f70b93fb7037",
+          "063ac22619f818de",
+          "0009df7d1d20c960",
+          "07829c99d0926137",
+          "007880becd9b4fbf",
+          "10a6053b6ba8a081",
+          "0249fa961cd6a531",
+          "08f5ce20c5a07bd7",
+          "00426b130c89d6ab",
+          "00c38674b964eb9c",
+          "0d6436d61ac49a6c",
+          "015928092ebaea74",
+          "009133feeb37b4d9",
+          "04d7d6bcd66a2094",
+          "01a1d0155887c1cd",
+          "015f4d4860bc43c0",
+          "0a51eab980fd637b",
+          "0000dfa54fbf7a44",
+          "0231cac1f32c8bc7",
+          "028a305199ff3ebc",
+          "09a02b01f0c74016",
+          "04bef529d015fb0d",
+          "087389f9ed13b91d",
+          "01b11d9929e863ca",
+          "05a0a6deefb1f3fe",
+          "1edde5b69ac8992b",
+          "01876ee4c1383faf",
+          "0035e74ea40bd46e",
+          "00c9a6659459c6d2",
+          "03fc769cfbbb364e",
+          "00d4f8ec78ccd0ce",
+          "01a0cce96c453db0",
+          "01815bee07a27b47",
+          "0232821e34630e5a",
+          "00fd48e002ccafb9",
+          "0186c7cb7a2fa9a9",
+          "083a9f1c3ae0be9a",
+          "000209cb22860fdd",
+          "0543488492998d63",
+          "0551a8e95a53c52d",
+          "05d38b4431600108",
+          "01f7145bddbd42f7",
+          "00067587f96fdac5",
+          "00c84a3dfc9d9975",
+          "01508249390440fa",
+          "11f7101f2aa59392",
+          "03953631a813a13b",
+          "0f558d6a6a8bc450",
+          "014b5367479b4d47",
+          "06bdfb10783b6059",
+          "006382d2565e33fb",
+          "031bc50d46b5cfc5",
+          "02060846051ccecc",
+          "04f2acf6a061e1d0",
+          "01506a2e5d179ae8",
+          "04c421334978c235",
+          "04a317a748e64523",
+          "055fd0a4cae85e29",
+          "09d639a403ecc747",
+          "0929b66d0e1c9323",
+          "001df34315a96abb",
+          "01d1b87dec92bbea"
+        ]
+      },
+      "manifest": {
+        "name": "MOZA Race Relative for iRacing",
+        "author": "Xixa (Sergi Baucells)",
+        "description": "Race dashboard for iRacing featuring live telemetry, relative gaps with dynamic closing/opening indicators, lap times, position, TC, ABS, brake bias, DRS and Push-to-Pass timers.\n\nIncludes 11 automatic channel mappings and 6 custom telemetry channels.\n\nRequires SimHub and benofficial2 Official Overlays plugin.\n\nTested on MOZA CS Pro with Ferrari 296 GT3 and Super Formula SF23.\n\nFree and open source.",
+        "tags": [
+          "iracing",
+          "relative",
+          "telemetry",
+          "gt3",
+          "formula",
+          "cs-pro",
+          "ks-pro",
+          "mustang-gtd"
+        ],
+        "license": "CC-BY-4.0",
+        "mappings": {
+          "v1/gameData/CarSettingsMask": "if(\n    isnull([DataCorePlugin.GameData.CarModel],'') == '',\n    0,\n    128\n    + if([benofficial2.Car.HasTC],1,0)\n    + if([benofficial2.Car.HasABS],2,0)\n    + if([benofficial2.Car.HasErs],4,0)\n    + if(\n        [benofficial2.Car.HasTC]\n        and changed(2500,round(isnull([DataCorePlugin.GameData.TCLevel],0),2)),\n        16,0\n    )\n    + if(\n        [benofficial2.Car.HasABS]\n        and changed(2500,round(isnull([DataCorePlugin.GameData.ABSLevel],0),2)),\n        32,0\n    )\n    + if(\n        changed(2500,round(isnull([DataCorePlugin.GameData.BrakeBias],0),2)),\n        64,0\n    )\n)",
+          "v1/gameData/DrsState": "if([DataCorePlugin.GameData.DRSOpenPercent] > 0,1,if([DataCorePlugin.GameData.DRSEnabled],1,0))",
+          "v1/gameData/OvertakeCooldown": "if([benofficial2.Car.HasPushToPassCooldown] and [benofficial2.PushToPass.Cooldown] > 0 and [benofficial2.PushToPass.Cooldown] < 999,[benofficial2.PushToPass.Cooldown],0)",
+          "v1/gameData/OvertakeTimeRemaining": "if([benofficial2.Car.HasPushToPassTimer] and [benofficial2.PushToPass.TimeLeft] > 0 and [benofficial2.PushToPass.TimeLeft] < 999,[benofficial2.PushToPass.TimeLeft],0)",
+          "v1/gameData/RaceOvertakeActive": "DataCorePlugin.GameRawData.Telemetry.PlayerP2P_Status",
+          "v1/gameData/RaceRelativeAheadTrend": "if(\r\n    [benofficial2.Relative.Ahead00.RowVisible]\r\n    and abs(isnull([benofficial2.Relative.Ahead00.GapToPlayer],0)) > 0,\r\n    (\r\n        if(\r\n            maximum(1200,abs([benofficial2.Relative.Ahead00.GapToPlayer]))\r\n            - abs([benofficial2.Relative.Ahead00.GapToPlayer]) > 0.08,\r\n            1,0\r\n        )\r\n        +\r\n        if(\r\n            abs([benofficial2.Relative.Ahead00.GapToPlayer])\r\n            - minimum(1200,abs([benofficial2.Relative.Ahead00.GapToPlayer])) > 0.08,\r\n            2,0\r\n        )\r\n    ) % 3,\r\n    0\r\n)",
+          "v1/gameData/RaceRelativeBehindTrend": "if(\r\n    [benofficial2.Relative.Behind00.RowVisible]\r\n    and abs(isnull([benofficial2.Relative.Behind00.GapToPlayer],0)) > 0,\r\n    (\r\n        if(\r\n            maximum(1200,abs([benofficial2.Relative.Behind00.GapToPlayer]))\r\n            - abs([benofficial2.Relative.Behind00.GapToPlayer]) > 0.08,\r\n            1,0\r\n        )\r\n        +\r\n        if(\r\n            abs([benofficial2.Relative.Behind00.GapToPlayer])\r\n            - minimum(1200,abs([benofficial2.Relative.Behind00.GapToPlayer])) > 0.08,\r\n            2,0\r\n        )\r\n    ) % 3,\r\n    0\r\n)",
+          "v1/gameData/RedFlag": "DataCorePlugin.GameData.Flag_Red",
+          "v1/gameData/TimeGapCarAhead": "if([benofficial2.Relative.Ahead00.RowVisible],abs([benofficial2.Relative.Ahead00.GapToPlayer]),0)",
+          "v1/gameData/TimeGapCarBehind": "if([benofficial2.Relative.Behind00.RowVisible],abs([benofficial2.Relative.Behind00.GapToPlayer]),0)",
+          "v1/gameData/WaterTempWarning": "if([DataCorePlugin.GameRawData.Telemetry.EngineWarnings] % 2 == 1,1,0)"
+        }
+      },
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W18 Display"
+        ],
+        "fits": [
+          "W18 Display",
+          "W17 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 52,
+      "channels": 28,
+      "requires": [
+        "DataCorePlugin",
+        "benofficial2"
+      ],
+      "assets": {
+        "bundle": "657hy3bewn-v1.azomdash",
+        "previews": [
+          "657hy3bewn-v1-1.png"
+        ]
+      }
+    }
+  ]
+}

@@ -1,7 +1,66 @@
 {
   "format": 1,
-  "generated": "2026-12-06T03:22:52Z",
+  "generated": "2026-12-21T19:00:40Z",
   "dashboards": [
+    {
+      "id": "657hy3bewn",
+      "name": "MOZA Race Relative for iRacing",
+      "author": "Xixa (Sergi Baucells)",
+      "description": "Race dashboard for iRacing featuring live telemetry, relative gaps with dynamic closing/opening indicators, lap times, position, TC, ABS, brake bias, DRS and Push-to-Pass timers.\n\nIncludes 11 automatic channel mappings and 6 custom telemetry channels.\n\nRequires SimHub and benofficial2 Official Overlays plugin.\n\nTested on MOZA CS Pro with Ferrari 296 GT3 and Super Formula SF23.\n\nFree and open source.",
+      "tags": [
+        "iracing",
+        "relative",
+        "telemetry",
+        "gt3",
+        "formula",
+        "cs-pro",
+        "ks-pro",
+        "mustang-gtd"
+      ],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-21T19:00:40Z",
+      "updated": "2026-12-21T19:00:40Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W18 Display"
+        ],
+        "fits": [
+          "W18 Display",
+          "W17 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 52,
+      "channels": 28,
+      "mappings": {
+        "v1/gameData/CarSettingsMask": "if(\n    isnull([DataCorePlugin.GameData.CarModel],'') == '',\n    0,\n    128\n    + if([benofficial2.Car.HasTC],1,0)\n    + if([benofficial2.Car.HasABS],2,0)\n    + if([benofficial2.Car.HasErs],4,0)\n    + if(\n        [benofficial2.Car.HasTC]\n        and changed(2500,round(isnull([DataCorePlugin.GameData.TCLevel],0),2)),\n        16,0\n    )\n    + if(\n        [benofficial2.Car.HasABS]\n        and changed(2500,round(isnull([DataCorePlugin.GameData.ABSLevel],0),2)),\n        32,0\n    )\n    + if(\n        changed(2500,round(isnull([DataCorePlugin.GameData.BrakeBias],0),2)),\n        64,0\n    )\n)",
+        "v1/gameData/DrsState": "if([DataCorePlugin.GameData.DRSOpenPercent] > 0,1,if([DataCorePlugin.GameData.DRSEnabled],1,0))",
+        "v1/gameData/OvertakeCooldown": "if([benofficial2.Car.HasPushToPassCooldown] and [benofficial2.PushToPass.Cooldown] > 0 and [benofficial2.PushToPass.Cooldown] < 999,[benofficial2.PushToPass.Cooldown],0)",
+        "v1/gameData/OvertakeTimeRemaining": "if([benofficial2.Car.HasPushToPassTimer] and [benofficial2.PushToPass.TimeLeft] > 0 and [benofficial2.PushToPass.TimeLeft] < 999,[benofficial2.PushToPass.TimeLeft],0)",
+        "v1/gameData/RaceOvertakeActive": "DataCorePlugin.GameRawData.Telemetry.PlayerP2P_Status",
+        "v1/gameData/RaceRelativeAheadTrend": "if(\r\n    [benofficial2.Relative.Ahead00.RowVisible]\r\n    and abs(isnull([benofficial2.Relative.Ahead00.GapToPlayer],0)) > 0,\r\n    (\r\n        if(\r\n            maximum(1200,abs([benofficial2.Relative.Ahead00.GapToPlayer]))\r\n            - abs([benofficial2.Relative.Ahead00.GapToPlayer]) > 0.08,\r\n            1,0\r\n        )\r\n        +\r\n        if(\r\n            abs([benofficial2.Relative.Ahead00.GapToPlayer])\r\n            - minimum(1200,abs([benofficial2.Relative.Ahead00.GapToPlayer])) > 0.08,\r\n            2,0\r\n        )\r\n    ) % 3,\r\n    0\r\n)",
+        "v1/gameData/RaceRelativeBehindTrend": "if(\r\n    [benofficial2.Relative.Behind00.RowVisible]\r\n    and abs(isnull([benofficial2.Relative.Behind00.GapToPlayer],0)) > 0,\r\n    (\r\n        if(\r\n            maximum(1200,abs([benofficial2.Relative.Behind00.GapToPlayer]))\r\n            - abs([benofficial2.Relative.Behind00.GapToPlayer]) > 0.08,\r\n            1,0\r\n        )\r\n        +\r\n        if(\r\n            abs([benofficial2.Relative.Behind00.GapToPlayer])\r\n            - minimum(1200,abs([benofficial2.Relative.Behind00.GapToPlayer])) > 0.08,\r\n            2,0\r\n        )\r\n    ) % 3,\r\n    0\r\n)",
+        "v1/gameData/RedFlag": "DataCorePlugin.GameData.Flag_Red",
+        "v1/gameData/TimeGapCarAhead": "if([benofficial2.Relative.Ahead00.RowVisible],abs([benofficial2.Relative.Ahead00.GapToPlayer]),0)",
+        "v1/gameData/TimeGapCarBehind": "if([benofficial2.Relative.Behind00.RowVisible],abs([benofficial2.Relative.Behind00.GapToPlayer]),0)",
+        "v1/gameData/WaterTempWarning": "if([DataCorePlugin.GameRawData.Telemetry.EngineWarnings] % 2 == 1,1,0)"
+      },
+      "requires": [
+        "DataCorePlugin",
+        "benofficial2"
+      ],
+      "size": 31307,
+      "sha256": "8a0fa16bdd2de67e3f0866cf99baeb75811fa094f31da9f91646635b2a141125",
+      "fingerprint": "bdd758d6da5047d653d917b8489a238ba9a969f06bc313a554e0baf8aa1679a5",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-657hy3bewn/657hy3bewn-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-657hy3bewn/657hy3bewn-v1-1.png"
+      ]
+    },
     {
       "id": "tetzb3pw76",
       "name": "MOZA Racing",
