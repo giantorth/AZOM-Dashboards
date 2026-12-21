@@ -218,11 +218,22 @@ class Bundle(unittest.TestCase):
         for url, value, why in (("v1/gameData/Rpm", "js: return 1", "Javascript"),
                                 ("v1/gameData/Rpm", "downloadstring(0,'x'+readtextfile('c:/x'))", "Function"),
                                 ("v1/gameData/SpeedKmh", "[SpeedKmh]", "NotUsed"),
-                                ("v1/gameData/Nope", "[Rpms]", "UnknownChannel")):
+                                ("v1/gameData/Nope", "[Rpms]", "NotUsed")):
             r = mapped(url, value)
             self.assertTrue(any(p.code == "MappingRejected" and p.args[1] == why for p in r.problems), (url, why))
         legacy = mapped("v1/gameData/Rpm", "MozaPlugin.AZOM.Foo")
         self.assertEqual(legacy.bundle.manifest.mappings["v1/gameData/Rpm"], "AzomPlugin.Foo")
+
+    def test_custom_channel_mapping(self):
+        root = dashboard()
+        root["children"][0]["children"][0]["binding"]["text.text"]["methods"][0] = "v1/gameData/MyCustom"
+        bare = read(bundle_bytes(root=root))
+        self.assertTrue(bare.ok)
+        self.assertIn("UnknownChannels", codes(bare))
+        mapped = read(bundle_bytes(root=root, manifest=azomdash.Manifest(
+            name="Test", mappings={"v1/gameData/MyCustom": "[DataCorePlugin.GameData.Rpms] / 100"})))
+        self.assertTrue(mapped.ok, mapped.problems)
+        self.assertEqual(codes(mapped), set())
 
     def test_unit_variant_channel_is_known(self):
         root = dashboard()

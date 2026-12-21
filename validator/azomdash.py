@@ -86,7 +86,7 @@ class Problem:
 # ── Catalog inputs (from the plugin repo) ────────────────────────────────────
 
 class Channels:
-    """Data/Telemetry.json: the channels the plugin can feed."""
+    """Data/Telemetry.json: the channels the plugin feeds without a mapping."""
 
     def __init__(self, telemetry_json: dict):
         self._known = {s["url"].lower() for s in telemetry_json.get("sectors", []) if s.get("url")}
@@ -582,21 +582,22 @@ def validate(bundle: Bundle, channels: Channels, displays: Displays) -> list[Pro
 
     refs = referenced_channels(text)
     bundle.channels = refs
-    unknown = [u for u in refs if not channels.is_known(u)]
+    # A custom channel the bundle maps is fed through that mapping.
+    mapped = {k.lower() for k in bundle.manifest.mappings}
+    unknown = [u for u in refs if not channels.is_known(u) and u.lower() not in mapped]
     if unknown:
         problems.append(Problem("UnknownChannels", (", ".join(unknown),)))
 
     used = {u.lower() for u in refs}
     for url in sorted(bundle.manifest.mappings, key=str.lower):
-        why, detail = check_mapping(url, bundle.manifest.mappings[url], used, channels)
+        why, detail = check_mapping(url, bundle.manifest.mappings[url], used)
         if why:
             problems.append(Problem("MappingRejected", (url, why, detail)))
     return problems
 
 
-def check_mapping(url: str, value: str, used: set[str], channels: Channels) -> tuple[str | None, str]:
-    if not channels.is_known(url):
-        return "UnknownChannel", ""
+def check_mapping(url: str, value: str, used: set[str]) -> tuple[str | None, str]:
+    """Any channel the dashboard references may be mapped, Telemetry.json or custom."""
     if url.lower() not in used:
         return "NotUsed", ""
     verdict, detail = check_formula(value)
