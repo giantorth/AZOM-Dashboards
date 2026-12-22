@@ -1,0 +1,148 @@
+{
+  "id": "02gvxed4z9",
+  "ownerKeyHash": "bd98eeb2c79b48682fff0323e37a71416a951c1e9c26ad453a28d5a56b283b75",
+  "status": "published",
+  "created": "2026-12-22T23:48:15Z",
+  "updated": "2026-12-22T23:48:15Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2026-12-22T23:48:15Z",
+      "sha256": "e9a38a5565d2f8e24bb125d497c98f82e2811a6edd0acaef61d1b236405e12dd",
+      "size": 1776924,
+      "fingerprint": "21ce814e623d108eebfff1272df03b3bed34d1bef93f0909861d8e06de12ffca",
+      "screen": {
+        "images": [
+          "00032c26e5e47e7afa3f5449abff7bd6",
+          "1aba96dcd6c0c16f7ee32d95e160d333",
+          "1c3b056f9634951425f67cc8f1066bd4",
+          "2e064f7800e2e5375a27aa89ed5222a5",
+          "4217e18fd105ef077e5e4838ac9d2a2a",
+          "57f1d0bca1c0d3383a930b807abf163e",
+          "641406407a062b8e79c938f5839da52f",
+          "64a8dccf7a6d31a737e92db11077305d",
+          "790c45ad79c9f3c1f938e167795f4788",
+          "af6c2b106dd5c0c7daa13823c511652f",
+          "ea8c416608b2862ea31e003c66ff51b7",
+          "f85bbf1cc0cc26430cd51390238da0e9"
+        ],
+        "minhash": [
+          "0088acb98173c4cf",
+          "00664178543e4135",
+          "001af681559fd84a",
+          "002641d4a327eda3",
+          "01f0e19de549eeeb",
+          "000685dd96dfd775",
+          "003839617156ac0a",
+          "003ec6d80a27a3b7",
+          "00686fc1626dfc90",
+          "0045e232fd892d5f",
+          "011ec25da19726ac",
+          "0090631de69c54c5",
+          "0184660a49f3aa85",
+          "01385380f9327a37",
+          "006c7ac52878a559",
+          "01997cd99b5f71c7",
+          "0002586450c07736",
+          "004659b25aaa63f7",
+          "00778d79e5b3b94f",
+          "01033513dc4d2ffc",
+          "011274d3b4d8834d",
+          "003fd728d2b00a45",
+          "003a4804c5833667",
+          "004a7b3294fdddda",
+          "007650121b6510fd",
+          "0114356012299938",
+          "005e84acfedc1e05",
+          "02b6c4122a70f58e",
+          "00f59a0f0d07afe4",
+          "00d780d7af5570c5",
+          "002849e1cd5b2bf7",
+          "006344cecac78333",
+          "00613f8578e75fca",
+          "002389381aca3815",
+          "043d9d40bd5f53c7",
+          "012a0dbd3853de57",
+          "001961d9b53c268b",
+          "00e68404f562e633",
+          "0164ff47bbcf03ad",
+          "011439257d93e7a5",
+          "0048b190fd0f0944",
+          "0064b89e1798315b",
+          "01954f8303c2b75e",
+          "005e3067b8e2d405",
+          "006cc345748d9f44",
+          "013b0a65fcca80f0",
+          "0122649d9775f08f",
+          "0105eede72c26060",
+          "005d0d0de264e189",
+          "0032636da0febd45",
+          "00ec77d1aabba9f4",
+          "001e20a24ec984a6",
+          "000da6af6f48aefa",
+          "01a6773b1376aba5",
+          "0002271f65066c7c",
+          "01d32016d38aee48",
+          "0025706abb92e3fb",
+          "00205170cc987f6d",
+          "00f345f2e33d0951",
+          "014d4643fbc8d052",
+          "00cd7aa54e2fb9cc",
+          "007378d93055774a",
+          "000e5a7227f76ee8",
+          "0096ca147d3d70a7"
+        ]
+      },
+      "manifest": {
+        "name": "Ultra  - Marco v160",
+        "author": "Marco Martinez",
+        "description": "All data you need \r\n\r\nSome fields use javascript, but can't be exported",
+        "tags": [
+          "fsr2"
+        ],
+        "license": "CC-BY-4.0",
+        "mappings": {
+          "v1/gameData/AirTemp": "AirTemperature",
+          "v1/gameData/ECUMap": "DataCorePlugin.GameData.EngineMap",
+          "v1/gameData/EstimatedLapTime": "LovelyPlugin.TeamLINQ.LapTime.EstimatedSessionBestBased",
+          "v1/gameData/FuelConsumeLap": "DataCorePlugin.Computed.Fuel_LitersPerLap",
+          "v1/gameData/FuelLaps": "DataCorePlugin.Computed.Fuel_RemainingLaps",
+          "v1/gameData/GameMode": "DataCorePlugin.GameRunning",
+          "v1/gameData/PitLimiter": "LovelyPlugin.TeamLINQ.Info.PitLimiterOn",
+          "v1/gameData/PlayerLeaderboardPosition": "[PlayerClassPosition]<0?0:[PlayerClassPosition]",
+          "v1/gameData/TCCut": "LovelyPlugin.TeamLINQ.Vehicle.TCCut",
+          "v1/gameData/TimeGapCarAhead": "driverrelativegaptoplayer(getopponentleaderboardposition_aheadbehind(-1))",
+          "v1/gameData/TimeGapCarBehind": "driverrelativegaptoplayer(getopponentleaderboardposition_aheadbehind(+1))",
+          "v1/gameData/TimeGapPlaceAhead": "getopponentleaderboardposition_aheadbehind(-1)<0?0:getopponentleaderboardposition_aheadbehind(-1)",
+          "v1/gameData/TimeGapPlaceBehind": "getopponentleaderboardposition_aheadbehind(-1)<0?0:getopponentleaderboardposition_aheadbehind(+1)",
+          "v1/gameData/TrackTemp": "LovelyPlugin.TeamLINQ.Session.TrackTemp"
+        }
+      },
+      "display": {
+        "width": 847,
+        "height": 480,
+        "shape": "Rectangle",
+        "targets": [
+          "W13 Display"
+        ],
+        "fits": [
+          "W13 Display"
+        ]
+      },
+      "nodes": 471,
+      "channels": 75,
+      "requires": [
+        "DataCorePlugin",
+        "LovelyPlugin"
+      ],
+      "assets": {
+        "bundle": "02gvxed4z9-v1.azomdash",
+        "previews": [
+          "02gvxed4z9-v1-1.png",
+          "02gvxed4z9-v1-2.png",
+          "02gvxed4z9-v1-3.png"
+        ]
+      }
+    }
+  ]
+}

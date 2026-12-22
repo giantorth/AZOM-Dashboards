@@ -1,7 +1,62 @@
 {
   "format": 1,
-  "generated": "2026-12-21T19:00:40Z",
+  "generated": "2026-12-22T23:48:15Z",
   "dashboards": [
+    {
+      "id": "02gvxed4z9",
+      "name": "Ultra  - Marco v160",
+      "author": "Marco Martinez",
+      "description": "All data you need \r\n\r\nSome fields use javascript, but can't be exported",
+      "tags": [
+        "fsr2"
+      ],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-22T23:48:15Z",
+      "updated": "2026-12-22T23:48:15Z",
+      "display": {
+        "width": 847,
+        "height": 480,
+        "shape": "Rectangle",
+        "targets": [
+          "W13 Display"
+        ],
+        "fits": [
+          "W13 Display"
+        ]
+      },
+      "nodes": 471,
+      "channels": 75,
+      "mappings": {
+        "v1/gameData/AirTemp": "AirTemperature",
+        "v1/gameData/ECUMap": "DataCorePlugin.GameData.EngineMap",
+        "v1/gameData/EstimatedLapTime": "LovelyPlugin.TeamLINQ.LapTime.EstimatedSessionBestBased",
+        "v1/gameData/FuelConsumeLap": "DataCorePlugin.Computed.Fuel_LitersPerLap",
+        "v1/gameData/FuelLaps": "DataCorePlugin.Computed.Fuel_RemainingLaps",
+        "v1/gameData/GameMode": "DataCorePlugin.GameRunning",
+        "v1/gameData/PitLimiter": "LovelyPlugin.TeamLINQ.Info.PitLimiterOn",
+        "v1/gameData/PlayerLeaderboardPosition": "[PlayerClassPosition]<0?0:[PlayerClassPosition]",
+        "v1/gameData/TCCut": "LovelyPlugin.TeamLINQ.Vehicle.TCCut",
+        "v1/gameData/TimeGapCarAhead": "driverrelativegaptoplayer(getopponentleaderboardposition_aheadbehind(-1))",
+        "v1/gameData/TimeGapCarBehind": "driverrelativegaptoplayer(getopponentleaderboardposition_aheadbehind(+1))",
+        "v1/gameData/TimeGapPlaceAhead": "getopponentleaderboardposition_aheadbehind(-1)<0?0:getopponentleaderboardposition_aheadbehind(-1)",
+        "v1/gameData/TimeGapPlaceBehind": "getopponentleaderboardposition_aheadbehind(-1)<0?0:getopponentleaderboardposition_aheadbehind(+1)",
+        "v1/gameData/TrackTemp": "LovelyPlugin.TeamLINQ.Session.TrackTemp"
+      },
+      "requires": [
+        "DataCorePlugin",
+        "LovelyPlugin"
+      ],
+      "size": 1776924,
+      "sha256": "e9a38a5565d2f8e24bb125d497c98f82e2811a6edd0acaef61d1b236405e12dd",
+      "fingerprint": "21ce814e623d108eebfff1272df03b3bed34d1bef93f0909861d8e06de12ffca",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-02gvxed4z9/02gvxed4z9-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-02gvxed4z9/02gvxed4z9-v1-1.png",
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-02gvxed4z9/02gvxed4z9-v1-2.png",
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-02gvxed4z9/02gvxed4z9-v1-3.png"
+      ]
+    },
     {
       "id": "657hy3bewn",
       "name": "MOZA Race Relative for iRacing",
