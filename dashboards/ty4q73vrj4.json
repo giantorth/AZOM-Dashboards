@@ -1,0 +1,123 @@
+{
+  "id": "ty4q73vrj4",
+  "ownerKeyHash": "6a486599065f5c63f09ae9ff2b97c1836b3621f098822ceed195210ad840adda",
+  "status": "published",
+  "created": "2026-12-29T01:28:22Z",
+  "updated": "2026-12-29T01:28:22Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2026-12-29T01:28:22Z",
+      "sha256": "842e37a2fd1184607313e98b1f73ab72819f6466d482e060d6b1392df33be097",
+      "size": 34950,
+      "fingerprint": "cce0b309ca1aec3a2b7c95ea488c43290c3f80c899e466e0f2561618f1955e48",
+      "screen": {
+        "images": [],
+        "minhash": [
+          "033baf6932ea94be",
+          "045394ddb4764dc7",
+          "083099a84d7acb4a",
+          "07ef72c4181d1eb4",
+          "04937038aac23c16",
+          "15d7394c30956273",
+          "0aba45ff4f5f4616",
+          "16321a853bf59d88",
+          "1da6ccf709d2792f",
+          "0a9c96f14719038e",
+          "09da3615a543754a",
+          "08edd70d2dfd6226",
+          "165f7f9a21651827",
+          "0e5c0da1dd8dac09",
+          "0bfb68f87f0e6258",
+          "001bb87653ff8ff7",
+          "03a9ced5a7fcb8b3",
+          "01efa41d39876e31",
+          "117a09b220408202",
+          "07f68b8e1f51769e",
+          "06637d4efd7c8f5a",
+          "00b0f301de46095d",
+          "04bdfc52845de50f",
+          "05e38fdd6d5e5977",
+          "02e8d0dfa71a861d",
+          "035b1454f335947c",
+          "0182fd93fbfb2f2c",
+          "1e09bcd1c3fa8ff7",
+          "00d43fcc5fd0126d",
+          "037cafefdad7a5cc",
+          "111573409f06d26c",
+          "00a9e7cf274d26d9",
+          "056ab30e214c12f0",
+          "0458f2009897b16b",
+          "019890b9cd1eac2b",
+          "021260a9635ecd3f",
+          "00fd48e002ccafb9",
+          "01ecbcdc73146386",
+          "0281a976aab8fdba",
+          "0277db61de5bb30a",
+          "11d9c06c1227b5c1",
+          "019eb96e239d0a1b",
+          "04dc681ae0158cef",
+          "0aef486dcaf8415b",
+          "09f1a4178100027b",
+          "0208cef173619acc",
+          "0e2c42cffaa1890f",
+          "0e3e961b93e8d9d5",
+          "023b951ab5cb783a",
+          "221d3fadce2066b0",
+          "0f448a136bd8fcd6",
+          "06cb21c4f88c112d",
+          "024c1a9659c3d905",
+          "0783c0ec9134dd70",
+          "0023d3f11e8a9605",
+          "1c56312511124904",
+          "0022fbfb24e9751a",
+          "05428fb24b728ca2",
+          "006edd685934dcf5",
+          "15663b08a835702e",
+          "013da49dbd6e262d",
+          "19de95b640916c9d",
+          "031db09786702e30",
+          "03fe2abc7a0be06d"
+        ]
+      },
+      "manifest": {
+        "name": "KS PRO Racelogic Style",
+        "author": "Mauricio Moraes",
+        "description": "",
+        "tags": [],
+        "license": "CC-BY-4.0",
+        "mappings": {
+          "v1/gameData/EstimatedLapTime": "PersistantTrackerPlugin.EstimatedLapTime_AllTimeBestBased",
+          "v1/gameData/GAP": "ATSRHubMain.Telemetry.Session.DeltaSessionBest"
+        }
+      },
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W18 Display"
+        ],
+        "fits": [
+          "W18 Display",
+          "W17 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 53,
+      "channels": 5,
+      "requires": [
+        "PersistantTrackerPlugin",
+        "ATSRHubMain"
+      ],
+      "assets": {
+        "bundle": "ty4q73vrj4-v1.azomdash",
+        "previews": [
+          "ty4q73vrj4-v1-1.png",
+          "ty4q73vrj4-v1-2.png",
+          "ty4q73vrj4-v1-3.png"
+        ]
+      }
+    }
+  ]
+}

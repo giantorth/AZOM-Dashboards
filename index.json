@@ -1,7 +1,50 @@
 {
   "format": 1,
-  "generated": "2026-12-22T23:48:15Z",
+  "generated": "2026-12-29T01:28:22Z",
   "dashboards": [
+    {
+      "id": "ty4q73vrj4",
+      "name": "KS PRO Racelogic Style",
+      "author": "Mauricio Moraes",
+      "description": "",
+      "tags": [],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-29T01:28:22Z",
+      "updated": "2026-12-29T01:28:22Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W18 Display"
+        ],
+        "fits": [
+          "W18 Display",
+          "W17 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 53,
+      "channels": 5,
+      "mappings": {
+        "v1/gameData/EstimatedLapTime": "PersistantTrackerPlugin.EstimatedLapTime_AllTimeBestBased",
+        "v1/gameData/GAP": "ATSRHubMain.Telemetry.Session.DeltaSessionBest"
+      },
+      "requires": [
+        "PersistantTrackerPlugin",
+        "ATSRHubMain"
+      ],
+      "size": 34950,
+      "sha256": "842e37a2fd1184607313e98b1f73ab72819f6466d482e060d6b1392df33be097",
+      "fingerprint": "cce0b309ca1aec3a2b7c95ea488c43290c3f80c899e466e0f2561618f1955e48",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-ty4q73vrj4/ty4q73vrj4-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-ty4q73vrj4/ty4q73vrj4-v1-1.png",
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-ty4q73vrj4/ty4q73vrj4-v1-2.png",
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-ty4q73vrj4/ty4q73vrj4-v1-3.png"
+      ]
+    },
     {
       "id": "02gvxed4z9",
       "name": "Ultra  - Marco v160",
