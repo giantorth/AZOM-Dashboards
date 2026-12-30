@@ -1,7 +1,44 @@
 {
   "format": 1,
-  "generated": "2026-12-30T05:35:27Z",
+  "generated": "2026-12-30T14:15:17Z",
   "dashboards": [
+    {
+      "id": "gbhhecpres",
+      "name": "Rally Classic",
+      "author": "GiantOrth",
+      "description": "Retro rally dashboard with check engine light, shift light, and handbrake indicator.  Stage progress is shown below stage time.",
+      "tags": [
+        "rally"
+      ],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-30T14:15:17Z",
+      "updated": "2026-12-30T14:15:17Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 28,
+      "channels": 10,
+      "mappings": {},
+      "requires": [],
+      "size": 882949,
+      "sha256": "184f8d5da8105467ac1e2adbc7a92c7a301aabc9234676ba3163eb119ec3ee89",
+      "fingerprint": "e9e0884f7776351f062f291a7977d982a51242b240d11148a76946a118440201",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-gbhhecpres/gbhhecpres-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-gbhhecpres/gbhhecpres-v1-1.png"
+      ]
+    },
     {
       "id": "ry87bzwyhe",
       "name": "Wreckfest Banger Dial",

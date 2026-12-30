@@ -1,0 +1,126 @@
+{
+  "id": "gbhhecpres",
+  "ownerKeyHash": "dab2cf961ba30ff3cd8c3277e28c4a59cd3fddd2c70c99bc0a5ea3ad18307b67",
+  "status": "published",
+  "created": "2026-12-30T14:15:17Z",
+  "updated": "2026-12-30T14:15:17Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2026-12-30T14:15:17Z",
+      "sha256": "184f8d5da8105467ac1e2adbc7a92c7a301aabc9234676ba3163eb119ec3ee89",
+      "size": 882949,
+      "fingerprint": "e9e0884f7776351f062f291a7977d982a51242b240d11148a76946a118440201",
+      "screen": {
+        "images": [
+          "170cd5c6808ab9023dcd8ade7fdd3089",
+          "553011cd367ca3cae9f8ab933c68f6ca",
+          "611b0f2600c6070a88fd78af5647cfba",
+          "71d114bb19881773461feb9972b2a52d",
+          "aa4292a89bbe5b52570b48faa6735d76",
+          "c9bab5e6dad8d0f00169a42bc62fb957",
+          "e73f6af86e0813d3c56d00e32de0fbfe",
+          "ed9b1c4a965cd0645135a582d2f7c791"
+        ],
+        "minhash": [
+          "07352deac936f55c",
+          "18a032732c8fa10f",
+          "046cf0ffd21362cd",
+          "0056b0b28af6d51d",
+          "1086a6536d70cb35",
+          "001ba4e6be8be7da",
+          "09eaf4aa8cf1b307",
+          "0fbee7788a4b2195",
+          "1d58a6b41d7daa68",
+          "05f06d22c9b81dee",
+          "02ac7b6da79df8fa",
+          "007c579b1ff518d3",
+          "00e6a7f43182831f",
+          "0b33ac4d8aa64227",
+          "09db03e13fcb71ec",
+          "0713744cade81d0a",
+          "05d149e981b94821",
+          "09f88b624fda971e",
+          "1b927dbe466d9f53",
+          "03d39ce65ad7abd7",
+          "06637d4efd7c8f5a",
+          "042847c0c1d14aa8",
+          "08b2fc86ac38a371",
+          "0e38148b705edc16",
+          "0e80f019bfa2bf19",
+          "035b1454f335947c",
+          "169cb78306e8c03e",
+          "00a8f0dd7beb959e",
+          "025353651754dd01",
+          "0afb1f2773194b81",
+          "1efcd96406378703",
+          "0b21305a4b187e8c",
+          "02f834aaef43bf68",
+          "1345788edf69ca66",
+          "019890b9cd1eac2b",
+          "009f6f3d771b4182",
+          "00fd48e002ccafb9",
+          "08c9e0f7ff711cd9",
+          "10091786d097e26c",
+          "03041e3b0a7f33e7",
+          "1119ad2fbd98b1ea",
+          "043471df3895305f",
+          "0e4fc3d0130a6929",
+          "1b96e48ef772575b",
+          "0792389abe767783",
+          "020ecc23ce463eb8",
+          "021051a6f1476c95",
+          "006aefee64ffa0d9",
+          "1c5df43130dc49b6",
+          "17d77d7354dd7810",
+          "007198ce18ee4db1",
+          "0caa43e5ff355cc8",
+          "10d6808840068981",
+          "0783c0ec9134dd70",
+          "0a552f783a3901b2",
+          "002e2dbd51bf058d",
+          "06f5ea9b2c2deca9",
+          "06959de6eebfd55c",
+          "0b850be4f659fdf1",
+          "0cdd421ee720fba8",
+          "0c260c831e5ed6f8",
+          "141365b8823948ce",
+          "010d7ab03e7d3b1d",
+          "069473bd8bd41376"
+        ]
+      },
+      "manifest": {
+        "name": "Rally Classic",
+        "author": "GiantOrth",
+        "description": "Retro rally dashboard with check engine light, shift light, and handbrake indicator.  Stage progress is shown below stage time.",
+        "tags": [
+          "rally"
+        ],
+        "license": "CC-BY-4.0",
+        "mappings": {}
+      },
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 28,
+      "channels": 10,
+      "requires": [],
+      "assets": {
+        "bundle": "gbhhecpres-v1.azomdash",
+        "previews": [
+          "gbhhecpres-v1-1.png"
+        ]
+      }
+    }
+  ]
+}
