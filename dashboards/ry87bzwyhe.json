@@ -1,0 +1,124 @@
+{
+  "id": "ry87bzwyhe",
+  "ownerKeyHash": "20577ba8e517c2fce2090e1bbe96b8a714a75d48a91505807765de4e8aade143",
+  "status": "published",
+  "created": "2026-12-30T05:35:27Z",
+  "updated": "2026-12-30T05:35:27Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2026-12-30T05:35:27Z",
+      "sha256": "623408ba485e0554b772a323226aabd8a6a4a5f896eb1319da10ca61cf517971",
+      "size": 1309296,
+      "fingerprint": "b036946199ce7465a9501ae0493111859cc90f649ccebb0bebcc8d80dad0b0eb",
+      "screen": {
+        "images": [
+          "3a5de277b59eef3d0c8fbb1d0243fd61",
+          "416978a2dc2d7f247fb59f8b40190e86",
+          "4239a075ab569cc84a1537fadb6d03dc",
+          "58c68183ffcd64e332ba7a3daff41484",
+          "fae7273a39473852400d1607b7d60662"
+        ],
+        "minhash": [
+          "1298e4c18319ed45",
+          "089213c929aad0c9",
+          "1585d89d54ad7eed",
+          "1cd17042fe2356ac",
+          "03057ece146db1c5",
+          "05530fa43845ad9d",
+          "0898a1d5cb016da0",
+          "1d919d84cd4fa09e",
+          "0371139a6240a5a1",
+          "00cddfa5e8c789f4",
+          "14141341065dc77e",
+          "0abca690a7c8a297",
+          "033dea4561dda31b",
+          "0a2c0ed198fb4c15",
+          "01a519d8b78069bf",
+          "00f8ec50c6be29a3",
+          "06fa062086721a51",
+          "0a7cb6da88a2a288",
+          "02e48510429b8f65",
+          "15561003ae9789d9",
+          "06637d4efd7c8f5a",
+          "06fe8f8d56619131",
+          "05769bb63bf241a0",
+          "0113656e4ac1fdd9",
+          "03318dfe4463fd07",
+          "035b1454f335947c",
+          "0160bfa063fb6f41",
+          "003b532d88e1efe0",
+          "00f533254f721f94",
+          "05d3da56aea2fd21",
+          "0404ec9d08ff6010",
+          "0604cfdbf429168d",
+          "05f6e3cd698131f2",
+          "04cb1350019a188c",
+          "019890b9cd1eac2b",
+          "0b88532f9514d550",
+          "00fd48e002ccafb9",
+          "0ce545fb5ebf2eaa",
+          "0b7acd38c830c295",
+          "03041e3b0a7f33e7",
+          "000e0e4df5ac08ba",
+          "06b9f425efe1ce3c",
+          "0c79797d53daa41b",
+          "00e4624e7c0d56f3",
+          "125c2aa59bd93b3a",
+          "034ab12905f4a651",
+          "1bcdc0b507653020",
+          "0061a6d0f8773cf1",
+          "0238035746d07fc9",
+          "030b416d799b0fa4",
+          "07c39bfaad5f376f",
+          "04d90df125571b4c",
+          "02f9cfe11c2ed39b",
+          "0638d4e70ad3b8df",
+          "0aa84670bc5f49db",
+          "0657a3034fadc125",
+          "06f5ea9b2c2deca9",
+          "07013f50c692ac56",
+          "1694f2a2c3b3f4d9",
+          "1ad0d8891f77325b",
+          "08729ae22f46cb20",
+          "1526abd389025797",
+          "38570912b7633741",
+          "18fe223f3df9d44d"
+        ]
+      },
+      "manifest": {
+        "name": "Wreckfest Banger Dial",
+        "author": "GiantOrth",
+        "description": "Analog guage dash with RPM/MPH (KMH on page 2) position, laps, gear, radar, and a shift light",
+        "tags": [
+          "wreckfest-wf2-analog"
+        ],
+        "license": "CC-BY-4.0",
+        "mappings": {}
+      },
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 49,
+      "channels": 9,
+      "requires": [],
+      "assets": {
+        "bundle": "ry87bzwyhe-v1.azomdash",
+        "previews": [
+          "ry87bzwyhe-v1-1.png",
+          "ry87bzwyhe-v1-2.png"
+        ]
+      }
+    }
+  ]
+}

@@ -1,7 +1,45 @@
 {
   "format": 1,
-  "generated": "2026-12-30T04:26:24Z",
+  "generated": "2026-12-30T05:35:27Z",
   "dashboards": [
+    {
+      "id": "ry87bzwyhe",
+      "name": "Wreckfest Banger Dial",
+      "author": "GiantOrth",
+      "description": "Analog guage dash with RPM/MPH (KMH on page 2) position, laps, gear, radar, and a shift light",
+      "tags": [
+        "wreckfest-wf2-analog"
+      ],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-30T05:35:27Z",
+      "updated": "2026-12-30T05:35:27Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 49,
+      "channels": 9,
+      "mappings": {},
+      "requires": [],
+      "size": 1309296,
+      "sha256": "623408ba485e0554b772a323226aabd8a6a4a5f896eb1319da10ca61cf517971",
+      "fingerprint": "b036946199ce7465a9501ae0493111859cc90f649ccebb0bebcc8d80dad0b0eb",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-ry87bzwyhe/ry87bzwyhe-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-ry87bzwyhe/ry87bzwyhe-v1-1.png",
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-ry87bzwyhe/ry87bzwyhe-v1-2.png"
+      ]
+    },
     {
       "id": "tnvfwj7gkz",
       "name": "Wreckfest Banger Dash",
