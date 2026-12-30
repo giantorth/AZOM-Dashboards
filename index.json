@@ -1,7 +1,44 @@
 {
   "format": 1,
-  "generated": "2026-12-29T01:28:22Z",
+  "generated": "2026-12-30T02:29:21Z",
   "dashboards": [
+    {
+      "id": "tnvfwj7gkz",
+      "name": "Wreckfest Banger Dash",
+      "author": "GiantOrth",
+      "description": "",
+      "tags": [
+        "wreckfest-wf2"
+      ],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-30T02:29:21Z",
+      "updated": "2026-12-30T02:29:21Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 56,
+      "channels": 7,
+      "mappings": {},
+      "requires": [],
+      "size": 66779,
+      "sha256": "e8bf1709b4760fb131def24c076212de16a85e3ef0a08ffa870a30de5df82bc3",
+      "fingerprint": "1d7c3debcbc0de084a332ad013428ea675e6b9ed852421a1b9fbecd4721723aa",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-tnvfwj7gkz/tnvfwj7gkz-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-tnvfwj7gkz/tnvfwj7gkz-v1-1.png"
+      ]
+    },
     {
       "id": "ty4q73vrj4",
       "name": "KS PRO Racelogic Style",
