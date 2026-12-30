@@ -1,0 +1,117 @@
+{
+  "id": "tmvqazk7sd",
+  "ownerKeyHash": "e855a0f0fe83d020e71ad1016c72e1631b4b6e985bc6a2f902ac68263c1cd126",
+  "status": "published",
+  "created": "2026-12-30T03:24:17Z",
+  "updated": "2026-12-30T03:24:17Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2026-12-30T03:24:17Z",
+      "sha256": "9236ed2597d226e975b08eddf4d39d8d38c342c3bcbbaae6bc905430f11f59e0",
+      "size": 76430,
+      "fingerprint": "88bbb08b65548f3b56da5109d9496077d8ff98eecbcec922bb364b4071a4057a",
+      "screen": {
+        "images": [],
+        "minhash": [
+          "0084fa7bc857dda0",
+          "014ec0d2c73c7e9e",
+          "002edf61c8d27cfd",
+          "025c6f48aa55a135",
+          "03057ece146db1c5",
+          "054b4d3718849515",
+          "00b00b1fb6a74798",
+          "021b5a17fe0e663d",
+          "0003b4c1ca3f2681",
+          "00cddfa5e8c789f4",
+          "004a76ffc9daed25",
+          "01a5038a83abca88",
+          "035fde61d5910cf7",
+          "0079646136115a69",
+          "00dab01f28338289",
+          "03383f573b632cb8",
+          "04c8a4e0554bfa7a",
+          "0065f7fbbfcf810a",
+          "03306150136f9b99",
+          "03f720b974c60dbe",
+          "03a0532bb5584b3c",
+          "03f5a4b9b5dc1016",
+          "0056323b3948ee16",
+          "006ce126840e932b",
+          "03318dfe4463fd07",
+          "035b1454f335947c",
+          "0abc6550e55aed6f",
+          "02323fea39e06e06",
+          "005439fd80eb5643",
+          "001ef2d5a016c568",
+          "0404ec9d08ff6010",
+          "0604cfdbf429168d",
+          "0249ee409ece7fae",
+          "018b47a1690abbed",
+          "004d8f4fc97ce38b",
+          "0327fc85b94b66ae",
+          "00fac8772c0398ca",
+          "0bc2324bde1e2746",
+          "009efe3e92d86925",
+          "0282e32bf07e49c4",
+          "024fddee26d4da12",
+          "0260bbba182a682b",
+          "03b62e177089cf45",
+          "0197e25af9761855",
+          "073c461f22631e22",
+          "05d034ab04ff02f7",
+          "04d88392685e9d42",
+          "0056f4d5905304a9",
+          "01aa5df3b0bacb99",
+          "0035ef0e31274525",
+          "003cf56dcb3adce5",
+          "02bf8685eb9bf67d",
+          "05cd47a2aec8a0a2",
+          "008ec7fb88a08541",
+          "01dfe902673da850",
+          "024705e38e607dd1",
+          "014a1bb278fd29c9",
+          "014381e10825102b",
+          "0182f1211bae1c93",
+          "096527fb542a033f",
+          "0ad3dec978d6dd7f",
+          "001a5b8cc2ddd738",
+          "013083a6a633d74a",
+          "0029fe5f02d37802"
+        ]
+      },
+      "manifest": {
+        "name": "Wreckfest Banger Analog",
+        "author": "GiantOrth",
+        "description": "Analog dashboard designed for Wreckfest 2 banger racing",
+        "tags": [
+          "wreckfest-wf2"
+        ],
+        "license": "CC-BY-4.0",
+        "mappings": {}
+      },
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 100,
+      "channels": 8,
+      "requires": [],
+      "assets": {
+        "bundle": "tmvqazk7sd-v1.azomdash",
+        "previews": [
+          "tmvqazk7sd-v1-1.png"
+        ]
+      }
+    }
+  ]
+}

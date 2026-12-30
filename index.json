@@ -1,7 +1,44 @@
 {
   "format": 1,
-  "generated": "2026-12-30T02:29:21Z",
+  "generated": "2026-12-30T03:24:17Z",
   "dashboards": [
+    {
+      "id": "tmvqazk7sd",
+      "name": "Wreckfest Banger Analog",
+      "author": "GiantOrth",
+      "description": "Analog dashboard designed for Wreckfest 2 banger racing",
+      "tags": [
+        "wreckfest-wf2"
+      ],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-30T03:24:17Z",
+      "updated": "2026-12-30T03:24:17Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 100,
+      "channels": 8,
+      "mappings": {},
+      "requires": [],
+      "size": 76430,
+      "sha256": "9236ed2597d226e975b08eddf4d39d8d38c342c3bcbbaae6bc905430f11f59e0",
+      "fingerprint": "88bbb08b65548f3b56da5109d9496077d8ff98eecbcec922bb364b4071a4057a",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-tmvqazk7sd/tmvqazk7sd-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-tmvqazk7sd/tmvqazk7sd-v1-1.png"
+      ]
+    },
     {
       "id": "tnvfwj7gkz",
       "name": "Wreckfest Banger Dash",
