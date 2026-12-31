@@ -1,7 +1,54 @@
 {
   "format": 1,
-  "generated": "2026-12-31T02:51:38Z",
+  "generated": "2026-12-31T06:26:16Z",
   "dashboards": [
+    {
+      "id": "7sfgyn7hh3",
+      "name": "Farm Tractor",
+      "author": "",
+      "description": "",
+      "tags": [],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-31T06:26:16Z",
+      "updated": "2026-12-31T06:26:16Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 33,
+      "channels": 14,
+      "mappings": {
+        "v1/gameData/BeaconLight": "if([DataCorePlugin.GameRawData.beaconLightsActive], 1, 0)",
+        "v1/gameData/CruiseControlMph": "if([DataCorePlugin.GameRawData.cruiseControlActive], [DataCorePlugin.GameRawData.cruiseControlMaxSpeed] * 0.621371, 0)",
+        "v1/gameData/FuelRemainder": "if([DataCorePlugin.GameRawData.fuelCapacity] > 0, [DataCorePlugin.GameRawData.fuelLevel] / [DataCorePlugin.GameRawData.fuelCapacity] * 100, 0)",
+        "v1/gameData/FuelUsed": "[DataCorePlugin.GameRawData.vehicleOperatingTime] / 3600000",
+        "v1/gameData/Gear": "if([DataCorePlugin.GameRawData.gearName] = 'N', 0, if([DataCorePlugin.GameRawData.gearName] = 'R' || [DataCorePlugin.GameRawData.gear] < 0, -1, if([DataCorePlugin.GameRawData.gear] > 0, [DataCorePlugin.GameRawData.gear], 1)))",
+        "v1/gameData/GearBoxDamage": "[DataCorePlugin.GameRawData.vehicleDamageAmount] * 100",
+        "v1/gameData/ReverseLight": "if([DataCorePlugin.GameRawData.gearsAvailable], 1, 0)",
+        "v1/gameData/TimeOfDay": "[DataCorePlugin.GameRawData.dayTime] / 3600",
+        "v1/gameData/WaterTemp": "DataCorePlugin.GameRawData.motorTemperature"
+      },
+      "requires": [
+        "DataCorePlugin"
+      ],
+      "size": 330059,
+      "sha256": "79ac56e420c3ecf755ebadfc24fc3959609ed8bf9a1e8f83968de546d162dc9e",
+      "fingerprint": "0fe5aa2aee4ca6201c156645ea313fdace96f271d545feecef8668abb301d6f7",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-7sfgyn7hh3/7sfgyn7hh3-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-7sfgyn7hh3/7sfgyn7hh3-v1-1.png"
+      ]
+    },
     {
       "id": "80eajjrpf1",
       "name": "Big Rig",

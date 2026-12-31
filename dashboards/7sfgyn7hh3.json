@@ -1,0 +1,138 @@
+{
+  "id": "7sfgyn7hh3",
+  "ownerKeyHash": "07fdcf292ced82b1cb2ac2b4323eec3d7bfc974e388a9448f623a1b4d8330512",
+  "status": "published",
+  "created": "2026-12-31T06:26:16Z",
+  "updated": "2026-12-31T06:26:16Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2026-12-31T06:26:16Z",
+      "sha256": "79ac56e420c3ecf755ebadfc24fc3959609ed8bf9a1e8f83968de546d162dc9e",
+      "size": 330059,
+      "fingerprint": "0fe5aa2aee4ca6201c156645ea313fdace96f271d545feecef8668abb301d6f7",
+      "screen": {
+        "images": [
+          "08430081975bc9b27f527072fa8c9e76",
+          "09b6a203dda2256afb6263c984aebffd",
+          "192f16ee6b7f2f4db4fe7337d31edf8c",
+          "715bbe7a7e543e3f0fb03e74fa51057c",
+          "761eeb6d76f6a95d887b002c15e28b42",
+          "8e2982dd212e191a64fefe41e35cc547",
+          "9850d9c20c13fb706d80e2416653eeab",
+          "b8d32740ff26ca189314f8f7198b796b",
+          "c2f6ad2ae3e13b3980aef5642e60cc59",
+          "eb3d192b65ec95341f4dbb14e3452115"
+        ],
+        "minhash": [
+          "009d30df546f53e7",
+          "02e49508166a7c22",
+          "00525af12b389ef5",
+          "0cf41609f1b078d4",
+          "12d733931b205990",
+          "0369c7aa0c2d3505",
+          "212d5ca70854091b",
+          "03fa6ca8ce711f81",
+          "0add626ab343b96a",
+          "12efbe49f1db77ca",
+          "01c73e834a93c363",
+          "04e8e49eddbb8238",
+          "0a2b32c07b961f90",
+          "0168074519c20c2b",
+          "0b8c39e74a78615d",
+          "083ae8fbed2ac506",
+          "0e977d7d095e57a7",
+          "0756f101df66f872",
+          "06bd3649b9e4593d",
+          "038eb46d0eeafd1f",
+          "06637d4efd7c8f5a",
+          "0d8ef3af34ddf0ea",
+          "02906fbd90d0f458",
+          "0c4e80e48341c2bf",
+          "07b8b1c23085b1d7",
+          "035b1454f335947c",
+          "0a199684c506d3ac",
+          "037d1aabdc209216",
+          "033cfc6bbe861a66",
+          "0a57d2ece7efb969",
+          "04cc01983adde7f5",
+          "00b66b41512eed0e",
+          "01099a896fcd5796",
+          "08770cd0a34f36bc",
+          "019890b9cd1eac2b",
+          "0ca10fc9857a64e0",
+          "00fd48e002ccafb9",
+          "0561350ffd5b4482",
+          "13c01a5bcb03f1ff",
+          "03041e3b0a7f33e7",
+          "07e5f2382d2d8cd4",
+          "0f30396e31e1ad6e",
+          "0d974d663255e1fe",
+          "03b288c629eea08b",
+          "046954e482fe3159",
+          "034ab12905f4a651",
+          "037900fca9f5a48b",
+          "033c7cf02341d60a",
+          "042e942059249e95",
+          "0e6471ee35432123",
+          "015105247ab11a49",
+          "006ce8c6747c2f02",
+          "18399a696366c594",
+          "0024bb8e1dccb970",
+          "001dc1cde746a712",
+          "05039177428907af",
+          "06425f037d10b56c",
+          "177fef5301e39f56",
+          "004caa8065e897d4",
+          "0597d09a8e4b3b94",
+          "03c0030e948e5a41",
+          "13188d9da429b84c",
+          "07ef5a0025b71d67",
+          "0309f7da21763f37"
+        ]
+      },
+      "manifest": {
+        "name": "Farm Tractor",
+        "author": "",
+        "description": "",
+        "tags": [],
+        "license": "CC-BY-4.0",
+        "mappings": {
+          "v1/gameData/BeaconLight": "if([DataCorePlugin.GameRawData.beaconLightsActive], 1, 0)",
+          "v1/gameData/CruiseControlMph": "if([DataCorePlugin.GameRawData.cruiseControlActive], [DataCorePlugin.GameRawData.cruiseControlMaxSpeed] * 0.621371, 0)",
+          "v1/gameData/FuelRemainder": "if([DataCorePlugin.GameRawData.fuelCapacity] > 0, [DataCorePlugin.GameRawData.fuelLevel] / [DataCorePlugin.GameRawData.fuelCapacity] * 100, 0)",
+          "v1/gameData/FuelUsed": "[DataCorePlugin.GameRawData.vehicleOperatingTime] / 3600000",
+          "v1/gameData/Gear": "if([DataCorePlugin.GameRawData.gearName] = 'N', 0, if([DataCorePlugin.GameRawData.gearName] = 'R' || [DataCorePlugin.GameRawData.gear] < 0, -1, if([DataCorePlugin.GameRawData.gear] > 0, [DataCorePlugin.GameRawData.gear], 1)))",
+          "v1/gameData/GearBoxDamage": "[DataCorePlugin.GameRawData.vehicleDamageAmount] * 100",
+          "v1/gameData/ReverseLight": "if([DataCorePlugin.GameRawData.gearsAvailable], 1, 0)",
+          "v1/gameData/TimeOfDay": "[DataCorePlugin.GameRawData.dayTime] / 3600",
+          "v1/gameData/WaterTemp": "DataCorePlugin.GameRawData.motorTemperature"
+        }
+      },
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 33,
+      "channels": 14,
+      "requires": [
+        "DataCorePlugin"
+      ],
+      "assets": {
+        "bundle": "7sfgyn7hh3-v1.azomdash",
+        "previews": [
+          "7sfgyn7hh3-v1-1.png"
+        ]
+      }
+    }
+  ]
+}
