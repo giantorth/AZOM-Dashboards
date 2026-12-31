@@ -1,7 +1,66 @@
 {
   "format": 1,
-  "generated": "2026-12-30T14:15:17Z",
+  "generated": "2026-12-31T02:51:38Z",
   "dashboards": [
+    {
+      "id": "80eajjrpf1",
+      "name": "Big Rig",
+      "author": "GiantOrth",
+      "description": "Dash for truck simulator games, switches to km/h when playing ETS2 and mph for ATS.",
+      "tags": [
+        "ats-ets2-truck-simulator"
+      ],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-31T02:51:38Z",
+      "updated": "2026-12-31T02:51:38Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W17 Display"
+        ],
+        "fits": [
+          "W17 Display",
+          "W18 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 58,
+      "channels": 28,
+      "mappings": {
+        "v1/gameData/AirPressEmergency": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.DashboardValues.WarningValues.AirPressureEmergency",
+        "v1/gameData/AirPressure": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.MotorValues.BrakeValues.AirPressure",
+        "v1/gameData/AirPressWarning": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.DashboardValues.WarningValues.AirPressure",
+        "v1/gameData/BatteryWarningVolt": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.DashboardValues.WarningValues.BatteryVoltage",
+        "v1/gameData/BeaconLight": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.LightsValues.Beacon",
+        "v1/gameData/CruiseControl": "if([DataCorePlugin.GameRawData.TruckValues.CurrentValues.DashboardValues.CruiseControl], [DataCorePlugin.GameRawData.TruckValues.CurrentValues.DashboardValues.CruiseControlSpeed.Kph], 0)",
+        "v1/gameData/EngineBrake": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.MotorValues.BrakeValues.MotorBrake",
+        "v1/gameData/FuelRange": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.DashboardValues.FuelValue.Range",
+        "v1/gameData/HighBeamLight": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.LightsValues.BeamHigh",
+        "v1/gameData/LowBeamLight": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.LightsValues.BeamLow",
+        "v1/gameData/NavigationSpeedLimit": "DataCorePlugin.GameRawData.NavigationValues.SpeedLimit.Kph",
+        "v1/gameData/NextRestStop": "DataCorePlugin.GameRawData.CommonValues.NextRestStop.Minutes",
+        "v1/gameData/Odometer": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.DashboardValues.Odometer",
+        "v1/gameData/ParkingBrake": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.MotorValues.BrakeValues.ParkingBrake",
+        "v1/gameData/ParkingLight": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.LightsValues.Parking",
+        "v1/gameData/RetarderLevel": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.MotorValues.BrakeValues.RetarderLevel",
+        "v1/gameData/TimeAbsolute": "[DataCorePlugin.GameRawData.CommonValues.GameTime.Minutes] * 60",
+        "v1/gameData/WaterTempWarning": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.DashboardValues.WarningValues.WaterTemperature",
+        "v1/gameData/Wipers": "DataCorePlugin.GameRawData.TruckValues.CurrentValues.DashboardValues.Wipers"
+      },
+      "requires": [
+        "DataCorePlugin"
+      ],
+      "size": 638298,
+      "sha256": "b45d14053170a98311b2e39e53bf172978e5be5ba68caf81805e6e4a4c5d2d21",
+      "fingerprint": "a60aac8c7367f1427dbea3bf39d3599505af0bdc6218171b310211a917b9ab37",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-80eajjrpf1/80eajjrpf1-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-80eajjrpf1/80eajjrpf1-v1-1.png"
+      ]
+    },
     {
       "id": "gbhhecpres",
       "name": "Rally Classic",
