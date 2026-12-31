@@ -1,0 +1,122 @@
+{
+  "id": "q4gkxa0ya4",
+  "ownerKeyHash": "aaa6110440ae7b98b3e96a34178ff87106b4f15d9d06de7f7263d34cc5ba2a4d",
+  "status": "published",
+  "created": "2026-12-31T14:56:40Z",
+  "updated": "2026-12-31T14:56:40Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2026-12-31T14:56:40Z",
+      "sha256": "37fa0e4ccd6f727b6bfc0063514cfa1497d1b80df92e21e5702bbb6d1c023d8c",
+      "size": 382610,
+      "fingerprint": "7e772fadc3fb550e451f24ea2847fae02a1139be6aec048c5313b7c18ee5f7b9",
+      "screen": {
+        "images": [
+          "1bc566499ccecb1c5f15d52fc8491862",
+          "23166d3c4e1a12b3513833f5eeabc642",
+          "2db303394808fb002461e3d43e49cf0c",
+          "45a9c08e253e390b6f758e78e30b1f81",
+          "ad022875f5b6a0ae2e84679888952545",
+          "b3be9dc6460a43ce6b1dc70647d3e031",
+          "d0bdcd91fb088a867e03d40d384f4565",
+          "ff810099c611d3e8fb319fe0c8aa819d"
+        ],
+        "minhash": [
+          "0322d0f974b09313",
+          "064042ccb160f3b0",
+          "0038e6d7c7b6f0ea",
+          "077440b8a2d0c9fd",
+          "017e46f216318fae",
+          "002aa733e0a47805",
+          "01521249f9526e1b",
+          "019b4b0f721c120d",
+          "003432af7be7f0ad",
+          "009d6a2a4452da77",
+          "01d5c9942c45882e",
+          "027c6f055edcac6e",
+          "014116b687d622d2",
+          "000c160930ddbc8b",
+          "030a0a00c5b4c464",
+          "02b8994e73393523",
+          "056d556533be51cc",
+          "00996fb15c451362",
+          "097b17543e4f6cd0",
+          "00d24cc4f562fb0f",
+          "03c32d57f21116c8",
+          "027cac0d8108eff9",
+          "011554911d57438f",
+          "00040eb454785612",
+          "04fd7e0a1e8f30ac",
+          "0257dcb906df5271",
+          "00daa56ae90862bb",
+          "03164d117437fd0c",
+          "065d080a60ca22ce",
+          "00ad22ef39453d8b",
+          "04ee37f7fb49c338",
+          "01da798d3c4b4db3",
+          "03427497dcb8dac6",
+          "033f80b9dceb7d27",
+          "011b3e08626bdd5a",
+          "0333507dd59391dd",
+          "004112cad965749c",
+          "063fb03e7449dfcc",
+          "0764dfe250f02f00",
+          "0037537a462175f9",
+          "0229800dffccf8d9",
+          "01c4d22472ce16a2",
+          "020448fcd76d2bc8",
+          "0072e91da8e16ba5",
+          "018ce381340704aa",
+          "012beef3bd9bee88",
+          "001317ed9b604ef4",
+          "03b8bc718cbac8e6",
+          "000b34af57833173",
+          "005d95b6e5f2ae15",
+          "000ff7dfa65c07cd",
+          "0190adc3a9039051",
+          "016fa2e91e7b0ce9",
+          "01808509d5ca6e75",
+          "00016764cb417af6",
+          "00cd3b843372cad3",
+          "00b59c3cc87bedc7",
+          "08974c43e375a109",
+          "00cc2ecd3f21871f",
+          "02ceba537f06b880",
+          "05b59f2862b9167e",
+          "09af47ac5d529b3f",
+          "00a9933192cf8a62",
+          "0030140d0a3a380b"
+        ]
+      },
+      "manifest": {
+        "name": "Porsche 992 GT3 Maomi-Tom",
+        "author": "",
+        "description": "",
+        "tags": [],
+        "license": "CC-BY-4.0",
+        "mappings": {}
+      },
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "shape": "Rectangle",
+        "targets": [
+          "S09 Display"
+        ],
+        "fits": [
+          "S09 Display"
+        ]
+      },
+      "nodes": 86,
+      "channels": 34,
+      "requires": [],
+      "assets": {
+        "bundle": "q4gkxa0ya4-v1.azomdash",
+        "previews": [
+          "q4gkxa0ya4-v1-1.png"
+        ]
+      }
+    }
+  ]
+}

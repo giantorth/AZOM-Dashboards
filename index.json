@@ -1,7 +1,40 @@
 {
   "format": 1,
-  "generated": "2026-12-31T06:26:16Z",
+  "generated": "2026-12-31T14:56:40Z",
   "dashboards": [
+    {
+      "id": "q4gkxa0ya4",
+      "name": "Porsche 992 GT3 Maomi-Tom",
+      "author": "",
+      "description": "",
+      "tags": [],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2026-12-31T14:56:40Z",
+      "updated": "2026-12-31T14:56:40Z",
+      "display": {
+        "width": 1280,
+        "height": 720,
+        "shape": "Rectangle",
+        "targets": [
+          "S09 Display"
+        ],
+        "fits": [
+          "S09 Display"
+        ]
+      },
+      "nodes": 86,
+      "channels": 34,
+      "mappings": {},
+      "requires": [],
+      "size": 382610,
+      "sha256": "37fa0e4ccd6f727b6bfc0063514cfa1497d1b80df92e21e5702bbb6d1c023d8c",
+      "fingerprint": "7e772fadc3fb550e451f24ea2847fae02a1139be6aec048c5313b7c18ee5f7b9",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-q4gkxa0ya4/q4gkxa0ya4-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-q4gkxa0ya4/q4gkxa0ya4-v1-1.png"
+      ]
+    },
     {
       "id": "7sfgyn7hh3",
       "name": "Farm Tractor",
