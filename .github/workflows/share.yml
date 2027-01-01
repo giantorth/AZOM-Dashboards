@@ -79,8 +79,9 @@ jobs:
           [[ -n "$update_of" ]] && args=(--update-of "$update_of")
           # A passing bundle's every image, for the review page.
           [[ "$ACTION" == share-validate ]] && args+=(--images "$RUNNER_TEMP/review")
-          # Other queued submissions, minus this one.
-          jq --arg sid "$SID" '[.[] | select(.sid != $sid)]' "$RUNNER_TEMP/pending.json" > "$RUNNER_TEMP/others.json"
+          # Other dashboards' queued submissions: a dashboard's own are earlier versions, not copies.
+          jq --arg id "$(jq -r .id "$RUNNER_TEMP/submission.json")" '[.[] | select(.id != $id)]' \
+            "$RUNNER_TEMP/pending.json" > "$RUNNER_TEMP/others.json"
           python3 validator/catalog.py check "$RUNNER_TEMP/bundle.azomdash" --data "$RUNNER_TEMP/data" \
             --pending "$RUNNER_TEMP/others.json" "${args[@]}" > "$RUNNER_TEMP/verdict.json"
           # Logs of a public repo are public: only the outcome, never a refused submission's details.

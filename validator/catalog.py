@@ -131,6 +131,12 @@ def cmd_fetch_data(args) -> int:
     return 0
 
 
+def listing(m: azomdash.Manifest) -> dict:
+    """The author-supplied fields kept per version; the fingerprint covers none of them."""
+    return {"name": m.name, "author": m.author, "description": m.description, "tags": m.tags,
+            "license": m.license, "mappings": m.mappings}
+
+
 def check(bundle_bytes: bytes, catalog: Path, data: Path, pending: list[dict], update_of: str | None,
           images_out: Path | None = None) -> dict:
     channels, displays = load_data(data)
@@ -155,8 +161,7 @@ def check(bundle_bytes: bytes, catalog: Path, data: Path, pending: list[dict], u
         verdict["errors"].append({**p.to_json(), "text": problem_text(p)})
     shot = azomdash.screen(b)
     verdict.update({
-        "name": m.name, "author": m.author, "description": m.description, "tags": m.tags,
-        "license": m.license, "mappings": m.mappings, "requires": azomdash.property_roots(m.mappings.values()),
+        **listing(m), "requires": azomdash.property_roots(m.mappings.values()),
         "display": b.display.to_json(displays), "nodes": b.nodes, "channels": len(b.channels),
         "images": len(b.images), "previews": len(b.previews), "fingerprint": shot["fingerprint"],
     })
@@ -181,7 +186,7 @@ def check(bundle_bytes: bytes, catalog: Path, data: Path, pending: list[dict], u
                     continue
                 if not same_owner:
                     duplicate = {"kind": "published", "id": meta["id"], "name": last["manifest"]["name"]}
-                elif v is last:
+                elif v is last and listing(m) == last["manifest"]:
                     duplicate = {"kind": "unchanged", "id": meta["id"], "name": last["manifest"]["name"]}
                 break
         if same_owner:
@@ -271,8 +276,7 @@ def publish(bundle_bytes: bytes, catalog: Path, data: Path, dash_id: str, owner_
         "size": len(published),
         "fingerprint": shot["fingerprint"],
         "screen": {"images": shot["images"], "minhash": shot["minhash"]},
-        "manifest": {"name": m.name, "author": m.author, "description": m.description, "tags": m.tags,
-                     "license": m.license, "mappings": m.mappings},
+        "manifest": listing(m),
         "display": again.bundle.display.to_json(displays),
         "nodes": again.bundle.nodes,
         "channels": len(again.bundle.channels),

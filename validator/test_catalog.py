@@ -329,7 +329,12 @@ class CatalogFlow(unittest.TestCase):
         v = self.check(renamed)
         self.assertEqual(v["duplicate"]["kind"], "published")
         self.assertFalse(v["ok"])
-        self.assertEqual(self.check(renamed, update_of="abc123defg")["duplicate"]["kind"], "unchanged")
+        self.assertEqual(self.check(bundle_bytes(), update_of="abc123defg")["duplicate"]["kind"], "unchanged")
+        for edit in ({"name": "Other"}, {"author": "someone"}, {"description": "new"}, {"tags": ["gt3"]},
+                     {"mappings": {"v1/gameData/Rpm": "[DataCorePlugin.GameData.Rpms] * 1"}}):
+            edited = bundle_bytes(manifest=azomdash.Manifest(**{"name": "Test", **edit}))
+            v = self.check(edited, update_of="abc123defg")
+            self.assertTrue(v["ok"], (edit, v))
         changed = bundle_bytes(root=dashboard(x=300))
         self.assertIsNone(self.check(changed, update_of="abc123defg")["duplicate"])
         fp = self.check(changed)["fingerprint"]
