@@ -1,0 +1,126 @@
+{
+  "id": "g4rbk8vxjf",
+  "ownerKeyHash": "9827248eef5decef433a1ee99fb8403c3f1b80f3f441054b3d1d622a2aaa1fd8",
+  "status": "published",
+  "created": "2027-01-01T01:29:38Z",
+  "updated": "2027-01-01T01:29:38Z",
+  "versions": [
+    {
+      "version": 1,
+      "published": "2027-01-01T01:29:38Z",
+      "sha256": "cdcce4d4a5cdbf086cff02eb915417388418a94f45b373b4e00b73f36c7762dc",
+      "size": 29247,
+      "fingerprint": "88673524380be36d27f0d3057ae47021fa29ed4a43e1bfa5c1994d689ed901d4",
+      "screen": {
+        "images": [],
+        "minhash": [
+          "22159271b2930fd1",
+          "0a8132a7d88909ff",
+          "0039f70b93fb7037",
+          "095afdec3c70002f",
+          "08d29d334d177805",
+          "1887489b79431897",
+          "007880becd9b4fbf",
+          "10a6053b6ba8a081",
+          "0249fa961cd6a531",
+          "09a26588419d9223",
+          "04d765e5f30902f2",
+          "00c38674b964eb9c",
+          "0d6436d61ac49a6c",
+          "015928092ebaea74",
+          "0ae4a4a986408920",
+          "065960a1bdd79f27",
+          "0258071778f68a67",
+          "06dbac5919e4e4f0",
+          "0164948eeea50262",
+          "0000dfa54fbf7a44",
+          "06637d4efd7c8f5a",
+          "028a305199ff3ebc",
+          "09a02b01f0c74016",
+          "0fb48f97c258bb12",
+          "121f049c21a82aef",
+          "01b11d9929e863ca",
+          "05a0a6deefb1f3fe",
+          "0655304529f6b1c7",
+          "03910f311dac049f",
+          "04bb91677a7b42f0",
+          "00c9a6659459c6d2",
+          "03fc769cfbbb364e",
+          "0235c2a696466a8c",
+          "0e8e233c8ba365fe",
+          "019890b9cd1eac2b",
+          "0232821e34630e5a",
+          "00fd48e002ccafb9",
+          "0186c7cb7a2fa9a9",
+          "1a6d8a424eee59d5",
+          "000209cb22860fdd",
+          "0543488492998d63",
+          "0551a8e95a53c52d",
+          "079e52981094e9b9",
+          "107ec2a38b01247f",
+          "0545752a9d70439a",
+          "005682023ab80c61",
+          "01508249390440fa",
+          "11d2f414c05ef8f9",
+          "03953631a813a13b",
+          "0ad2c534ccb6d157",
+          "0282c67da9cf4800",
+          "2208c35ad075c9c1",
+          "006382d2565e33fb",
+          "0783c0ec9134dd70",
+          "02060846051ccecc",
+          "04f2acf6a061e1d0",
+          "01506a2e5d179ae8",
+          "08b586f266501a09",
+          "04a317a748e64523",
+          "06c8b67ab7217be5",
+          "0bddefd2e48db266",
+          "0e1ed1175c34f7a4",
+          "11d4d2b1ccc224da",
+          "072d0e6cdbfd8061"
+        ]
+      },
+      "manifest": {
+        "name": "Wes Test",
+        "author": "",
+        "description": "",
+        "tags": [],
+        "license": "CC-BY-4.0",
+        "mappings": {
+          "v1/gameData/CarSettingsMask": "if(\n    isnull([DataCorePlugin.GameData.CarModel],'') == '',\n    0,\n    128\n    + if([benofficial2.Car.HasTC],1,0)\n    + if([benofficial2.Car.HasABS],2,0)\n    + if([benofficial2.Car.HasErs],4,0)\n    + if(\n        [benofficial2.Car.HasTC]\n        and changed(2500,round(isnull([DataCorePlugin.GameData.TCLevel],0),2)),\n        16,0\n    )\n    + if(\n        [benofficial2.Car.HasABS]\n        and changed(2500,round(isnull([DataCorePlugin.GameData.ABSLevel],0),2)),\n        32,0\n    )\n    + if(\n        changed(2500,round(isnull([DataCorePlugin.GameData.BrakeBias],0),2)),\n        64,0\n    )\n)",
+          "v1/gameData/DrsState": "if([DataCorePlugin.GameData.DRSOpenPercent] > 0,1,if([DataCorePlugin.GameData.DRSEnabled],1,0))",
+          "v1/gameData/OvertakeCooldown": "if([benofficial2.Car.HasPushToPassCooldown] and [benofficial2.PushToPass.Cooldown] > 0 and [benofficial2.PushToPass.Cooldown] < 999,[benofficial2.PushToPass.Cooldown],0)",
+          "v1/gameData/OvertakeTimeRemaining": "if([benofficial2.Car.HasPushToPassTimer] and [benofficial2.PushToPass.TimeLeft] > 0 and [benofficial2.PushToPass.TimeLeft] < 999,[benofficial2.PushToPass.TimeLeft],0)",
+          "v1/gameData/RaceOvertakeActive": "DataCorePlugin.GameRawData.Telemetry.PlayerP2P_Status",
+          "v1/gameData/SpeedKmh": "DataCorePlugin.GameData.NewData.SpeedMph",
+          "v1/gameData/WaterTempWarning": "if([DataCorePlugin.GameRawData.Telemetry.EngineWarnings] % 2 == 1,1,0)"
+        }
+      },
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W18 Display"
+        ],
+        "fits": [
+          "W18 Display",
+          "W17 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 32,
+      "channels": 20,
+      "requires": [
+        "DataCorePlugin",
+        "benofficial2"
+      ],
+      "assets": {
+        "bundle": "g4rbk8vxjf-v1.azomdash",
+        "previews": [
+          "g4rbk8vxjf-v1-1.png"
+        ]
+      }
+    }
+  ]
+}

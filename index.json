@@ -1,7 +1,53 @@
 {
   "format": 1,
-  "generated": "2026-12-31T14:56:40Z",
+  "generated": "2027-01-01T01:29:38Z",
   "dashboards": [
+    {
+      "id": "g4rbk8vxjf",
+      "name": "Wes Test",
+      "author": "",
+      "description": "",
+      "tags": [],
+      "license": "CC-BY-4.0",
+      "version": 1,
+      "created": "2027-01-01T01:29:38Z",
+      "updated": "2027-01-01T01:29:38Z",
+      "display": {
+        "width": 780,
+        "height": 248,
+        "shape": "Rectangle",
+        "targets": [
+          "W18 Display"
+        ],
+        "fits": [
+          "W18 Display",
+          "W17 Display",
+          "W20 Display"
+        ]
+      },
+      "nodes": 32,
+      "channels": 20,
+      "mappings": {
+        "v1/gameData/CarSettingsMask": "if(\n    isnull([DataCorePlugin.GameData.CarModel],'') == '',\n    0,\n    128\n    + if([benofficial2.Car.HasTC],1,0)\n    + if([benofficial2.Car.HasABS],2,0)\n    + if([benofficial2.Car.HasErs],4,0)\n    + if(\n        [benofficial2.Car.HasTC]\n        and changed(2500,round(isnull([DataCorePlugin.GameData.TCLevel],0),2)),\n        16,0\n    )\n    + if(\n        [benofficial2.Car.HasABS]\n        and changed(2500,round(isnull([DataCorePlugin.GameData.ABSLevel],0),2)),\n        32,0\n    )\n    + if(\n        changed(2500,round(isnull([DataCorePlugin.GameData.BrakeBias],0),2)),\n        64,0\n    )\n)",
+        "v1/gameData/DrsState": "if([DataCorePlugin.GameData.DRSOpenPercent] > 0,1,if([DataCorePlugin.GameData.DRSEnabled],1,0))",
+        "v1/gameData/OvertakeCooldown": "if([benofficial2.Car.HasPushToPassCooldown] and [benofficial2.PushToPass.Cooldown] > 0 and [benofficial2.PushToPass.Cooldown] < 999,[benofficial2.PushToPass.Cooldown],0)",
+        "v1/gameData/OvertakeTimeRemaining": "if([benofficial2.Car.HasPushToPassTimer] and [benofficial2.PushToPass.TimeLeft] > 0 and [benofficial2.PushToPass.TimeLeft] < 999,[benofficial2.PushToPass.TimeLeft],0)",
+        "v1/gameData/RaceOvertakeActive": "DataCorePlugin.GameRawData.Telemetry.PlayerP2P_Status",
+        "v1/gameData/SpeedKmh": "DataCorePlugin.GameData.NewData.SpeedMph",
+        "v1/gameData/WaterTempWarning": "if([DataCorePlugin.GameRawData.Telemetry.EngineWarnings] % 2 == 1,1,0)"
+      },
+      "requires": [
+        "DataCorePlugin",
+        "benofficial2"
+      ],
+      "size": 29247,
+      "sha256": "cdcce4d4a5cdbf086cff02eb915417388418a94f45b373b4e00b73f36c7762dc",
+      "fingerprint": "88673524380be36d27f0d3057ae47021fa29ed4a43e1bfa5c1994d689ed901d4",
+      "bundle": "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-g4rbk8vxjf/g4rbk8vxjf-v1.azomdash",
+      "previews": [
+        "https://github.com/giantorth/AZOM-Dashboards/releases/download/d-g4rbk8vxjf/g4rbk8vxjf-v1-1.png"
+      ]
+    },
     {
       "id": "q4gkxa0ya4",
       "name": "Porsche 992 GT3 Maomi-Tom",
